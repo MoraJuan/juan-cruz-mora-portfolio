@@ -4,23 +4,16 @@ export const es: Dictionary = {
   skipToContent: "Saltar al contenido",
   nav: {
     home: "Inicio",
-    ask: "Preguntar",
     about: "Sobre mí",
     projects: "Proyectos",
+    process: "Cómo trabajo",
+    stack: "Stack",
     experience: "Experiencia",
     contact: "Contacto",
-    downloadCv: "Descargar CV",
     menuOpen: "Abrir menú",
     menuClose: "Cerrar menú",
     primary: "Principal",
     mobile: "Móvil",
-  },
-  scroll: {
-    toAbout: "Ir a Sobre mí",
-    toProjects: "Ir a Proyectos",
-    toExperience: "Ir a Experiencia",
-    toContact: "Ir a Contacto",
-    toTop: "Volver al inicio",
   },
   cv: {
     download: "Descargar CV",
@@ -37,12 +30,13 @@ export const es: Dictionary = {
     toDark: "Cambiar a modo oscuro",
   },
   hero: {
-    headline: "Full-Stack AI Engineer",
+    credential: "Técnico Universitario en Sistemas de Información",
+    title: "Ingeniería de software,",
+    em: "del análisis a la operación",
     description:
-      "Diseño productos full-stack y sistemas con agentes: APIs, datos, interfaces y orquestación de flujos de IA aplicados a operación real.",
+      "Desarrollador full stack. Diseño, despliego y mantengo sistemas de gestión, tiendas online y asistentes conversacionales con inteligencia artificial.",
     viewProjects: "Ver proyectos",
-    downloadCv: "Descargar CV",
-    photoCaption: "San Juan, AR",
+    photoAlt: "Retrato de Juan Cruz Mora",
   },
   askAi: {
     title: "MorAI",
@@ -58,7 +52,7 @@ export const es: Dictionary = {
     viewPortfolio: "Ver portfolio",
     openChat: "Abrir chat",
     openChatAria: "Abrir chat del perfil",
-    fabTeaser: "Habla con MorAI para conocerme mejor y más rápido",
+    fabTeaser: "MorAI responde consultas sobre mi perfil y mis proyectos",
     askAnother: "Otra pregunta",
     clearChat: "Limpiar chat",
     questions: {
@@ -70,7 +64,7 @@ export const es: Dictionary = {
           "Resumiendo el enfoque profesional",
         ],
         answer:
-          "Soy Juan Cruz Mora, Full-Stack AI Engineer en San Juan, Argentina. Cursando la etapa avanzada de la Licenciatura en Sistemas de Información (UNSJ). Construyo productos de punta a punta: APIs, datos, interfaces y automatizaciones. El foco es que el sistema funcione en producción, y orquestar agentes cuando aceleran el diseño y la entrega sin perder control del dominio.",
+          "Soy Juan Cruz Mora, Técnico Universitario en Sistemas de Información (UNSJ) y desarrollador full stack en San Juan, Argentina. Continúo mis estudios en la Licenciatura en Sistemas de Información. Desarrollo sistemas completos: APIs, datos, interfaces y automatizaciones. Uso agentes de IA para acelerar el diseño y la entrega, y reviso cada cambio antes de incorporarlo.",
       },
       projects: {
         label: "¿Qué productos construiste y qué problema resolvía cada uno?",
@@ -80,7 +74,7 @@ export const es: Dictionary = {
           "Armando un resumen por producto",
         ],
         answer:
-          "Chimento: e-commerce infantil (FastAPI + Next.js + PostgreSQL) con catálogo, variantes, stock y checkout. App Resto: plataforma gastronómica (Go + React) para comercios, sucursales, mesas, pedidos, cocina y caja. SafeShot: pipeline OCR/LLM sobre ShareX para censurar datos sensibles antes de compartir capturas. Studio Manager: panel de estudio (FastAPI + React) con bot de WhatsApp para reservas y consultas. En el portfolio podés abrir cada caso completo.",
+          "Chimento: e-commerce infantil (FastAPI + Next.js) con catálogo, stock y pagos. Studio Manager: gestión de un estudio de Pilates con bot de WhatsApp para reservas. Clínica San Juan: turnos médicos online con panel para el staff. Comandante: mesas, cocina, caja y stock para restaurantes (Go + React). MiKiosco: punto de venta que sigue cobrando sin internet. Arraigo: acreditación de proveedores mineros con IA y un motor de reglas auditable. SafeShot: censura datos sensibles en capturas. Ruta Minera SJ: puestos, cursos y minas para quienes buscan empleo en la minería de San Juan. En el portfolio podés abrir cada caso completo.",
       },
       "ai-work": {
         label: "¿Cómo usás agentes de IA en el día a día?",
@@ -90,7 +84,7 @@ export const es: Dictionary = {
           "Conectando tools con entregables reales",
         ],
         answer:
-          "Trabajo orquestando agentes (Cursor, Claude, Codex): investigar, proponer diseño, implementar, revisar y documentar. No dejo que el modelo “decida solo”: defino contratos, reviso diffs y valido en entorno real. También aplico IA en producto — por ejemplo OCR + reglas + LLM opcional en SafeShot, o bots de atención sincronizados con un panel. La meta es velocidad con criterio de ingeniería.",
+          "Trabajo orquestando agentes (Cursor, Claude, Codex): investigar, proponer diseño, implementar, revisar y documentar. No dejo que el modelo “decida solo”: defino contratos, reviso diffs y valido en entorno real. También aplico IA en producto — por ejemplo OCR + reglas + LLM opcional en SafeShot, o bots de atención sincronizados con un panel. Las decisiones técnicas quedan a mi cargo.",
       },
       stack: {
         label: "¿Con qué stack te movés hoy?",
@@ -100,7 +94,7 @@ export const es: Dictionary = {
           "Priorizando lo que más uso",
         ],
         answer:
-          "Backend: Python/FastAPI, Go, TypeScript/Node y APIs REST. Frontend: React, Next.js y Tailwind. Datos: PostgreSQL, SQLAlchemy/Prisma/Alembic y Redis cuando hace falta. Infra: Docker, Linux, GitHub, Railway, Vercel y AWS. En el lado AI: orquestación de agentes y pipelines OCR/LLM. Elijo herramientas según el problema, no por moda.",
+          "Backend: Python/FastAPI, Go, TypeScript/Node y APIs REST. Frontend: React, Next.js y Tailwind. Datos: PostgreSQL, SQLAlchemy/Prisma/Alembic y Redis cuando hace falta. Infra: Docker, Linux, GitHub, Railway, Vercel y AWS. En el lado AI: orquestación de agentes y pipelines OCR/LLM. Elijo las herramientas según el problema.",
       },
       safeshot: {
         label: "Contame más de SafeShot y el ángulo de IA",
@@ -120,34 +114,51 @@ export const es: Dictionary = {
           "Dejando canales de contacto",
         ],
         answer:
-          "Sí, estoy abierto a roles, proyectos freelance y conversaciones técnicas. Escribime a juancruzmora26@gmail.com o por LinkedIn (linkedin.com/in/juan-cruz-mora). También está el CV para descargar desde el portfolio. Contame el problema o el rol y vemos encaje.",
+          "Sí, estoy abierto a roles, proyectos freelance y conversaciones técnicas. Escribime a juancruzmora26@gmail.com o por LinkedIn (linkedin.com/in/juan-cruz-mora). También está el CV para descargar desde el portfolio. Respondo consultas por ambos medios.",
       },
     },
   },
   about: {
-    title: "Sobre mí",
-    description:
-      "Estudio sistemas, construyo productos y orquesto agentes cerca del problema real.",
-    paragraphs: [
-      "Cursando la etapa avanzada de la Licenciatura en Sistemas de Información en la Universidad Nacional de San Juan. Trabajo sobre casos concretos: APIs, datos, paneles, automatizaciones y pipelines con OCR/LLM cuando aportan.",
-      "Me muevo en full stack y en orquestación de agentes según lo que pida el problema. El foco es que el sistema funcione bien en producción.",
+    label: "Sobre mí",
+    title: "Desarrollador full stack",
+    em: "con formación universitaria",
+    lead: "Soy Técnico Universitario en Sistemas de Información por la Universidad Nacional de San Juan. Tengo experiencia en backend, frontend e integración de modelos de lenguaje en aplicaciones web.",
+    body: [
+      "Desde 2024 desarrollo, despliego y mantengo en producción sistemas de gestión, una tienda online y asistentes conversacionales para clientes de salud y comercio, con Python, TypeScript, Next.js y PostgreSQL.",
+      "Trabajo a diario con agentes de código como Claude Code y Codex. Reviso cada cambio antes de incorporarlo: las decisiones técnicas quedan a mi cargo. Actualmente continúo mis estudios en la Licenciatura en Sistemas de Información.",
     ],
     facts: [
-      { label: "Ubicación", value: "San Juan, Argentina" },
       {
-        label: "Formación",
-        value: "Lic. en Sistemas de Información — UNSJ (en curso)",
+        term: "Formación",
+        items: [
+          {
+            name: "Técnico Universitario en Sistemas de Información",
+            detail: "Universidad Nacional de San Juan, 2020 – 2026 (finalizado)",
+          },
+          {
+            name: "Licenciatura en Sistemas de Información",
+            detail: "Universidad Nacional de San Juan, 2020 – en curso",
+          },
+          {
+            name: "Desarrollo Web Full Stack",
+            detail: "Coderhouse, 2021",
+          },
+        ],
       },
       {
-        label: "Enfoque",
-        value: "Full-stack, APIs y orquestación de agentes",
+        term: "Idiomas",
+        items: [
+          { name: "Español", detail: "Nativo" },
+          { name: "Inglés", detail: "Intermedio (B1)" },
+        ],
       },
     ],
   },
   projects: {
+    label: "Proyectos",
     title: "Proyectos",
-    description:
-      "Productos full-stack y automatización inteligente. Tocá un proyecto para abrir el caso completo.",
+    em: "seleccionados",
+    text: "Ocho desarrollos para comercio, salud, gastronomía, minería y protección de datos. Cada caso presenta el problema, la solución y las decisiones técnicas.",
     openCase: "Ver caso",
     close: "Cerrar proyecto",
     problem: "Problema",
@@ -166,6 +177,153 @@ export const es: Dictionary = {
       draft: "Borrador",
     },
     items: {
+      "ruta-minera": {
+        tagline: "Plataforma que orienta a quienes buscan empleo en la minería de San Juan.",
+        problem: "Quien busca trabajo en la minería sanjuanina encuentra dispersa la información sobre los puestos, los requisitos, los cursos disponibles y los canales de postulación.",
+        built: [
+          "33 puestos con una hoja de ruta de requisitos para cada uno.",
+          "50 cursos y carreras locales, con filtros por tipo, modalidad y puesto.",
+          "Mapa interactivo de 7 minas con su etapa y su canal de postulación.",
+          "Analizador de CV en PDF y Word que lo compara con cada puesto.",
+          "Panel de administración con autenticación, auditoría y respaldos.",
+        ],
+        decisions: [
+          "El CV se analiza en el dispositivo del usuario: no se envía ni se guarda.",
+          "SQLite como base de datos y MapLibre para el mapa.",
+          "Tests y despliegue con Docker.",
+        ],
+        imageCaptions: {
+          inicio: "Página de inicio",
+          minas: "Mapa de las minas",
+          puestos: "Buscador de puestos",
+          cv: "Comparación del CV",
+        },
+        imageAlts: {
+          inicio: "Página de inicio de Ruta Minera SJ",
+          minas: "Mapa de San Juan con la ubicación de siete minas",
+          puestos: "Listado de puestos mineros con filtros por área",
+          cv: "Pantalla para cargar un CV y compararlo con los puestos",
+        },
+      },
+      comandante: {
+        tagline:
+          "Mesas, cocina, caja y stock de varios locales en una sola plataforma.",
+        problem:
+          "En un restaurante, el salón, la cocina y la caja deben trabajar con la misma información. Sin un sistema común se pierden comandas, una mesa puede cobrarse dos veces y el propietario depende de estar en el local para conocer las ventas.",
+        built: [
+          "Plano del salón con mesas libres y ocupadas, comensales y total consumido.",
+          "Rondas que pasan del mozo a cocina y vuelven como listas, filtrables por sector.",
+          "Caja con apertura, arqueo, cobros parciales, combinados o divididos.",
+          "Carta compartida por todo el comercio, con precio y disponibilidad por sucursal.",
+          "Roles de propietario, encargado, cajero, mozo y cocina, más un panel de plataforma.",
+        ],
+        decisions: [
+          "Aislamiento entre comercios en la base de datos con Row-Level Security, no solo en el código.",
+          "Escrituras idempotentes: un reintento por un corte de red no cobra dos veces.",
+          "Control de versiones en pedidos y cuentas para que dos personas no pisen la misma mesa.",
+          "Importes en decimales exactos; ningún monto pasa por un float.",
+        ],
+        imageCaptions: {
+          mesas: "Plano del salón",
+          atencion: "Atención de una mesa",
+          cocina: "Comandas en cocina",
+          caja: "Caja y arqueo",
+        },
+        imageAlts: {
+          mesas: "Plano del salón de Comandante con mesas libres y ocupadas",
+          atencion: "Panel de atención de una mesa en Comandante",
+          cocina: "Pantalla de cocina con platos pendientes",
+          caja: "Pantalla de caja con saldo y movimientos",
+        },
+      },
+      mikiosco: {
+        tagline:
+          "Punto de venta para kioscos que continúa operando sin conexión a internet.",
+        problem:
+          "Un kiosco atiende con fila, equipos antiguos y una conexión inestable. Un sistema lento o que dependa de internet termina reemplazado por el registro en papel.",
+        built: [
+          "Venta completa con teclado y lector: escaneo, cantidades, medios de pago y vuelto.",
+          "Modo sin conexión: las ventas quedan en la base local y se suben cuando vuelve la red.",
+          "Cuenta corriente de clientes con fiado, pagos y antigüedad de la deuda.",
+          "Actualización masiva de precios por porcentaje o con la lista del proveedor en Excel o CSV.",
+          "Caja con arqueo por medio de pago y roles de dueño y empleado.",
+        ],
+        decisions: [
+          "La caja tiene su propia base en IndexedDB; la nube junta los datos pero no es requisito para vender.",
+          "Las ventas solo se agregan: una anulación es una venta en negativo, así no hay conflictos al sincronizar.",
+          "Cada venta nace con un UUID v7 en la caja, de modo que subir dos veces no duplica.",
+          "Las reglas de negocio viven en un paquete compartido entre la caja y la API.",
+        ],
+        imageCaptions: {
+          cobro: "Venta y cobro",
+          precios: "Aumento de precios con vista previa",
+          clientes: "Cuentas corrientes",
+          "sin-conexion": "Venta sin internet",
+        },
+        imageAlts: {
+          cobro: "Pantalla de venta de MiKiosco con el panel de cobro",
+          precios: "Vista previa de un aumento de precios en MiKiosco",
+          clientes: "Lista de clientes con saldo fiado",
+          "sin-conexion": "MiKiosco vendiendo sin conexión",
+        },
+      },
+      arraigo: {
+        tagline:
+          "Acreditación de proveedores mineros con extracción por IA y veredictos auditables.",
+        problem:
+          "Un proyecto minero en San Juan tiene que demostrar que compra a proveedores locales, y el RIGI y la ley provincial no definen «local» igual. La verificación actual exige abrir seis documentos por proveedor y comparar los datos manualmente.",
+        built: [
+          "Carga del expediente y extracción de campos con IA en segundo plano.",
+          "Validación cruzada de CUIT, nómina, cobertura de ART y vencimientos.",
+          "Motor de reglas que devuelve el valor observado contra el exigido en cada régimen.",
+          "Tablero de la minera con compra local contra la meta del proyecto.",
+          "Simulador normativo y cola de revisión humana.",
+        ],
+        decisions: [
+          "Los umbrales legales son archivos JSON versionados con fecha de vigencia, no código.",
+          "Si el modelo duda en un campo crítico, el documento va a revisión humana.",
+          "Las evaluaciones son inmutables: una regla nueva no reescribe el historial.",
+          "El modelo de IA es intercambiable por configuración, incluso por uno local.",
+        ],
+        imageCaptions: {
+          dashboard: "Tablero de la minera (datos ficticios)",
+          verdict: "Veredicto por régimen",
+          simulator: "Simulador normativo",
+          review: "Revisión humana",
+        },
+        imageAlts: {
+          dashboard: "Tablero de Arraigo con el porcentaje de compra local",
+          verdict: "Veredicto de un proveedor con el detalle de cada regla",
+          simulator: "Simulador de cambios normativos de Arraigo",
+          review: "Cola de revisión humana de Arraigo",
+        },
+      },
+      clinica: {
+        tagline:
+          "Turnos médicos online para pacientes y panel de gestión para el staff.",
+        problem:
+          "Una clínica necesita que los pacientes reserven por su cuenta, con o sin registro, y que la secretaría administre médicos, horarios y turnos desde un mismo lugar.",
+        built: [
+          "Reserva en pasos por especialidad, médico, fecha y horario disponible.",
+          "Reserva como invitado o con cuenta, y cancelación hasta 2 horas antes.",
+          "Panel para pacientes, médicos, especialidades, horarios y turnos.",
+          "Dashboard con métricas y gestión de usuarios para administradores.",
+        ],
+        decisions: [
+          "Los horarios libres se calculan en el momento, a partir de la agenda y los turnos ya tomados.",
+          "Access token de corta vida y refresh token en cookie httpOnly.",
+          "Permisos por rol resueltos en el servidor.",
+          "Bajas lógicas para conservar el historial.",
+        ],
+        imageCaptions: {
+          turno: "Reserva de turno",
+          medicos: "Gestión de médicos (datos de prueba)",
+        },
+        imageAlts: {
+          turno: "Formulario de reserva de turno de la clínica",
+          medicos: "Listado de médicos en el panel de administración",
+        },
+      },
       safeshot: {
         tagline:
           "Pipeline OCR/LLM para censurar datos sensibles en capturas, integrado a ShareX.",
@@ -195,39 +353,6 @@ export const es: Dictionary = {
           after: "Misma captura con datos sensibles censurados",
           "before-2": "Segunda captura de prueba con datos sensibles",
           "after-2": "Segunda captura con datos censurados",
-        },
-      },
-      "resto-app": {
-        tagline:
-          "Plataforma de gestión gastronómica: organización, catálogo, mesas, pedidos, cocina y caja.",
-        problem:
-          "Un comercio gastronómico necesita coordinar sucursales, personal, catálogo, mesas, pedidos y cobro con roles claros y consistencia operativa, sin sobrediseñar la arquitectura demasiado pronto.",
-        built: [
-          "API en Go con PostgreSQL y frontend web en React + TypeScript.",
-          "Administración de plataforma SaaS para alta y habilitación de comercios.",
-          "Gestión de comercios, sucursales, roles y accesos.",
-          "Catálogo por sucursal, mesas, pedidos, cocina y caja.",
-          "Entorno local reproducible con Docker Compose.",
-        ],
-        decisions: [
-          "Separar API y web bajo el mismo origen para simplificar sesión, cookies y CSRF.",
-          "Autorización por rol en servidor, no solo en la interfaz.",
-          "Despliegue local con Docker para reproducir postgres, API y web.",
-          "Alcance operativo primero; reportes y stock avanzado quedan fuera del núcleo inicial.",
-        ],
-        imageCaptions: {
-          login: "Acceso a la administración de la plataforma",
-          commerce: "Acceso de comercio / equipo",
-          dashboard: "Listado de comercios en la plataforma",
-          detail: "Detalle administrativo de un comercio demo",
-          alta: "Alta de comercio, sucursal y propietario",
-        },
-        imageAlts: {
-          login: "Pantalla de inicio de sesión de App Resto (plataforma)",
-          commerce: "Pantalla de inicio de sesión de App Resto (comercio)",
-          dashboard: "Panel de comercios de App Resto",
-          detail: "Detalle de comercio demo en App Resto",
-          alta: "Formulario de alta de comercio en App Resto",
         },
       },
       chimento: {
@@ -282,49 +407,108 @@ export const es: Dictionary = {
       },
     },
   },
-  experience: {
-    title: "Experiencia y conocimientos",
-    description:
-      "Tecnologías y herramientas con las que trabajo, agrupadas por área.",
-    skills: "Habilidades",
-    skillGroups: {
+  process: {
+    label: "Cómo trabajo",
+    title: "Un proceso definido,",
+    em: "etapa por etapa",
+    steps: [
+      {
+        name: "Relevamiento",
+        text: "Analizo cómo trabaja la organización y qué debe resolver el sistema.",
+      },
+      {
+        name: "Modelado",
+        text: "Defino las entidades, los procesos y el alcance antes de programar.",
+      },
+      {
+        name: "API",
+        text: "Diseño APIs REST con contratos claros, autenticación JWT y permisos por rol.",
+      },
+      {
+        name: "Datos",
+        text: "Modelo la base de datos según el dominio, con PostgreSQL o MySQL.",
+      },
+      {
+        name: "Interfaz",
+        text: "Desarrollo la aplicación web en React y Next.js, pensada para el uso diario.",
+      },
+      {
+        name: "Integraciones",
+        text: "Integro WhatsApp, pasarelas de pago y tiendas WooCommerce.",
+      },
+      {
+        name: "Despliegue",
+        text: "Publico y administro la aplicación en la nube.",
+      },
+      {
+        name: "Soporte",
+        text: "Mantengo el sistema en producción, resuelvo incidencias e incorporo mejoras.",
+      },
+    ],
+  },
+  stack: {
+    label: "Stack",
+    title: "Tecnologías",
+    em: "y herramientas",
+    text: "Las que utilizo actualmente, desde los lenguajes hasta las integraciones.",
+    groups: {
+      languages: "Lenguajes",
       backend: "Backend",
       frontend: "Frontend",
       databases: "Bases de datos",
-      infra: "Infraestructura y DevOps",
-      tools: "Herramientas y flujo",
-      ai: "IA y agentes",
+      ai: "IA aplicada",
+      agents: "Agentes de código",
+      infra: "Cloud y DevOps",
+      integrations: "Integraciones",
     },
-    trajectory: "Trayectoria",
-    roles: {
-      freelance: {
-        role: "Full-Stack AI Engineer",
-        org: "Independiente",
-        summary:
-          "Productos full-stack, integraciones y automatizaciones. Gran parte del trabajo se apoya en orquestar agentes para diseñar, construir y entregar sistemas de operación real.",
+  },
+  experience: {
+    label: "Experiencia",
+    title: "Trayectoria",
+    em: "profesional",
+    roles: [
+      {
+        period: "2026 – presente",
+        role: "Desarrollador Web",
+        organization: "Lean on Agency Multimedia, remoto",
+        text: "Desarrollo sitios web y tiendas online a medida para clientes de Argentina, Latinoamérica, España y Estados Unidos.",
+        results: [
+          "Trabajo en frontend, backend e integraciones, además del mantenimiento y la mejora de sitios en producción.",
+          "Automaticé en Python la importación del catálogo WooCommerce de Bemohr desde la API del proveedor.",
+          "Actualizo por lote más de 1.700 productos, con unas 4.000 variantes.",
+        ],
       },
-      tecnico: {
-        role: "Técnico",
-        org: "Ministerio de Educación de la Nación",
-        summary:
-          "Soporte técnico, conectividad e infraestructura en entornos escolares. Configuración de redes y mantenimiento de sistemas para instituciones educativas.",
+      {
+        period: "2024 – presente",
+        role: "Desarrollador Full Stack",
+        organization: "Profesional independiente, remoto",
+        text: "Desarrollo sistemas de gestión y comercio electrónico con FastAPI, Next.js y PostgreSQL.",
+        results: [
+          "Sistemas de turnos para una clínica y un estudio de Pilates.",
+          "Bot de WhatsApp con un modelo de lenguaje que reserva turnos y es el principal canal de atención de esos sistemas.",
+          "Tienda online de Chimento Kids, con variantes, inventario y pasarela de pagos: más de 100 ventas desde su lanzamiento.",
+        ],
       },
-    },
-    educationTitle: "Formación académica",
-    education: {
-      degree: "Licenciatura en Sistemas de Información",
-      institution: "Universidad Nacional de San Juan",
-      period: "2020 — Presente",
-      status: "En curso — etapa avanzada",
-    },
+      {
+        period: "2022 – 2024",
+        role: "Técnico en Soporte Tecnológico",
+        organization: "Conectar Igualdad, Ministerio de Educación de la Nación",
+        text: "Brindé soporte técnico a usuarios y desarrollé herramientas internas.",
+        results: [
+          "Aplicaciones en Python que automatizan tareas administrativas, usadas por más de 500 personas.",
+          "Más de 100 incidencias resueltas.",
+        ],
+      },
+    ],
   },
   contact: {
-    title: "Contacto",
-    text: "Si tenés un rol, un proyecto o una pregunta, escribime.",
-    email: "Correo",
-    location: "Ubicación",
+    label: "Contacto",
+    title: "Disponible para",
+    em: "nuevos proyectos",
+    text: "Considero posiciones en equipos de desarrollo, proyectos independientes y consultas técnicas.",
+    email: "Correo electrónico",
   },
   footer: {
-    location: "San Juan, Argentina",
+    toTop: "Volver arriba",
   },
 };

@@ -10,12 +10,10 @@ export default function PortfolioLayout({
   return (
     <>
       <Navbar />
-      <main id="contenido" className="relative z-10 flex-1 pt-20 md:pt-24">
+      <main id="contenido" className="flex-1">
         {children}
       </main>
-      <div className="relative z-10">
-        <Footer />
-      </div>
+      <Footer />
       <ChatFab />
     </>
   );

@@ -1,88 +1,58 @@
 "use client";
 
-import { ExternalLink } from "@/components/ExternalLink";
 import { useLocale } from "@/components/LocaleProvider";
 import { Reveal } from "@/components/Reveal";
-import { SectionFrame } from "@/components/SectionFrame";
-import { SectionHeading } from "@/components/SectionHeading";
-import { site } from "@/data/site";
+import { Section } from "@/components/Section";
+import { Words } from "@/components/Words";
 
 export function About() {
   const { t } = useLocale();
+  const { lead, body, facts } = t.about;
 
   return (
-    <SectionFrame
-      id="sobre-mi"
-      aria-labelledby="about-title"
-      nextHref="#proyectos"
-      nextLabel={t.scroll.toProjects}
-      className="border-t border-border"
-    >
-      <Reveal>
-        <SectionHeading
-          id="about-title"
-          title={t.about.title}
-          description={t.about.description}
-        />
-      </Reveal>
+    <Section id="sobre-mi" heading={t.about}>
+      <div className="split mt-10 md:mt-14">
+        <div aria-hidden className="hidden lg:block" />
+        <div>
+          <p className="read-along max-w-[52rem] text-[clamp(1.35rem,2.3vw,1.85rem)] leading-[1.4] tracking-[-0.025em]">
+            <Words text={lead} className="read-word" />
+          </p>
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)]">
-        <Reveal className="space-y-4" delay={90}>
-          {t.about.paragraphs.map((paragraph) => (
-            <p
-              key={paragraph}
-              className="max-w-2xl text-[1.05rem] leading-relaxed text-text"
-            >
-              {paragraph}
-            </p>
-          ))}
-        </Reveal>
-
-        <Reveal delay={160}>
-          <dl className="space-y-0 border-t border-border">
-            {t.about.facts.map((fact) => (
-              <div
-                key={fact.label}
-                className="border-b border-border py-4"
-              >
-                <dt className="eyebrow">{fact.label}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-text">
-                  {fact.value}
-                </dd>
-              </div>
+          <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-2 md:gap-10">
+            {body.map((paragraph, index) => (
+              <Reveal key={paragraph} delay={index * 120}>
+                <p className="max-w-[30rem] leading-relaxed text-muted">
+                  {paragraph}
+                </p>
+              </Reveal>
             ))}
-            {site.links.email && site.links.emailLabel ? (
-              <div className="border-b border-border py-4">
-                <dt className="eyebrow">{t.contact.email}</dt>
-                <dd className="mt-1">
-                  <a
-                    href={site.links.email}
-                    className="text-sm text-text underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent/40"
-                  >
-                    {site.links.emailLabel}
-                  </a>
+          </div>
+
+          <dl className="mt-14 md:mt-20">
+            {facts.map((fact) => (
+              <Reveal
+                key={fact.term}
+                className="rule grid gap-4 py-7 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:gap-10"
+              >
+                <dt className="font-semibold">{fact.term}</dt>
+                <dd>
+                  <ul className="space-y-4">
+                    {fact.items.map((item) => (
+                      <li
+                        key={item.name}
+                        className="grid gap-x-10 gap-y-1 sm:grid-cols-2"
+                      >
+                        <span>{item.name}</span>
+                        <span className="text-muted">{item.detail}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </dd>
-              </div>
-            ) : null}
-            <div className="border-b border-border py-4">
-              <dt className="eyebrow">GitHub</dt>
-              <dd className="mt-1">
-                <ExternalLink href={site.links.github}>
-                  github.com/MoraJuan
-                </ExternalLink>
-              </dd>
-            </div>
-            <div className="border-b border-border py-4">
-              <dt className="eyebrow">LinkedIn</dt>
-              <dd className="mt-1">
-                <ExternalLink href={site.links.linkedin}>
-                  linkedin.com/in/juan-cruz-mora
-                </ExternalLink>
-              </dd>
-            </div>
+              </Reveal>
+            ))}
           </dl>
-        </Reveal>
+        </div>
       </div>
-    </SectionFrame>
+    </Section>
   );
 }

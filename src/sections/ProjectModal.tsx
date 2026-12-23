@@ -68,7 +68,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     <div className="fixed inset-0 z-[80] flex items-end justify-center p-0 sm:items-center sm:p-6">
       <button
         type="button"
-        className="absolute inset-0 bg-text/45 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-navy/70 backdrop-blur-sm"
         aria-label={t.projects.close}
         onClick={onClose}
       />
@@ -78,23 +78,23 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-[1] flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden border border-border bg-bg-elevated text-text shadow-[0_24px_80px_-24px_rgba(0,0,0,0.45)] sm:max-h-[88dvh] sm:rounded-sm"
+        className="relative z-[1] flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden border border-border bg-bg-elevated text-text shadow-[0_24px_80px_-24px_rgba(0,0,0,0.45)] sm:max-h-[88dvh] sm:rounded-xl"
       >
         <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4 md:px-6">
           <div className="min-w-0">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               {project.year ? (
-                <span className="font-mono text-xs tracking-wider text-muted">
+                <span className="text-sm text-muted">
                   {project.year}
                 </span>
               ) : null}
-              <span className="font-mono text-xs tracking-wider text-accent">
+              <span className="text-sm text-accent">
                 {t.projects.status[project.status]}
               </span>
             </div>
             <h3
               id={titleId}
-              className="mt-1 text-xl font-medium tracking-tight text-text md:text-2xl"
+              className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-text"
             >
               {project.name}
             </h3>
@@ -107,7 +107,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="inline-flex size-10 shrink-0 items-center justify-center border border-border text-text transition-colors hover:border-text/40 hover:bg-bg"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-border text-text transition-colors hover:border-text/40 hover:bg-bg"
             aria-label={t.projects.close}
           >
             <X className="size-5" aria-hidden />
@@ -135,7 +135,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.stack.map((tech) => (
               <li
                 key={tech}
-                className="border border-border bg-bg px-2.5 py-1 font-mono text-xs tracking-wide text-muted"
+                className="rounded-md bg-tile-1 px-2.5 py-1 text-xs font-medium text-text"
               >
                 {tech}
               </li>
@@ -153,7 +153,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               {copy.built.map((item) => (
                 <li
                   key={item}
-                  className="relative pl-4 leading-relaxed text-text before:absolute before:left-0 before:top-[0.7em] before:size-1 before:rounded-full before:bg-border"
+                  className="relative pl-4 leading-relaxed text-text before:absolute before:left-0 before:top-[0.7em] before:size-1 before:rounded-full before:bg-accent"
                 >
                   {item}
                 </li>
@@ -167,7 +167,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               {copy.decisions.map((item) => (
                 <li
                   key={item}
-                  className="relative pl-4 leading-relaxed text-text before:absolute before:left-0 before:top-[0.7em] before:size-1 before:rounded-full before:bg-border"
+                  className="relative pl-4 leading-relaxed text-text before:absolute before:left-0 before:top-[0.7em] before:size-1 before:rounded-full before:bg-accent"
                 >
                   {item}
                 </li>
@@ -179,7 +179,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div>
               <h4 className="eyebrow mb-3">{t.projects.walkthrough}</h4>
               {project.videoSrc ? (
-                <figure className="overflow-hidden border border-border bg-bg">
+                <figure className="overflow-hidden rounded-lg border border-border bg-bg">
                   <video
                     className="aspect-video h-auto w-full bg-text/5"
                     controls
@@ -189,7 +189,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   >
                     <source src={project.videoSrc} type="video/mp4" />
                   </video>
-                  <figcaption className="border-t border-border px-3 py-2 font-mono text-[0.7rem] tracking-wide text-muted">
+                  <figcaption className="border-t border-border px-3 py-2 text-xs text-muted">
                     {t.projects.walkthroughCaption}
                   </figcaption>
                 </figure>
@@ -228,7 +228,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.images.map((image) => (
                   <figure
                     key={image.src}
-                    className="overflow-hidden border border-border bg-bg"
+                    className="overflow-hidden rounded-lg border border-border bg-bg"
                   >
                     <Image
                       src={image.src}
@@ -238,7 +238,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       className="h-auto w-full object-cover"
                     />
                     {copy.imageCaptions?.[image.key] ? (
-                      <figcaption className="border-t border-border px-3 py-2 font-mono text-[0.7rem] tracking-wide text-muted">
+                      <figcaption className="border-t border-border px-3 py-2 text-xs text-muted">
                         {copy.imageCaptions[image.key]}
                       </figcaption>
                     ) : null}

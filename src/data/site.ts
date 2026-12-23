@@ -1,7 +1,7 @@
 export const site = {
   name: "Juan Cruz Mora",
   shortName: "Juan Cruz Mora",
-  role: "Full-Stack AI Engineer",
+  role: "Desarrollador Full Stack",
   location: "San Juan, Argentina",
   links: {
     email: "mailto:juancruzmora26@gmail.com",

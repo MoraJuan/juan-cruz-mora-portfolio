@@ -22,18 +22,27 @@ export function ChatFab() {
     }
     if (!allowed) return;
 
-    setPhase("in");
-    const hideTimer = window.setTimeout(() => setPhase("out"), TEASER_MS);
-    const doneTimer = window.setTimeout(() => {
-      setPhase("hidden");
-      try {
-        sessionStorage.setItem(TEASER_KEY, "1");
-      } catch {
-        /* ignore */
-      }
-    }, TEASER_MS + TEASER_EXIT_MS);
+    let hideTimer = 0;
+    let doneTimer = 0;
+    // Wait until the hero has scrolled by so the teaser never covers its button.
+    const onScroll = () => {
+      if (window.scrollY < window.innerHeight * 0.6) return;
+      window.removeEventListener("scroll", onScroll);
+      setPhase("in");
+      hideTimer = window.setTimeout(() => setPhase("out"), TEASER_MS);
+      doneTimer = window.setTimeout(() => {
+        setPhase("hidden");
+        try {
+          sessionStorage.setItem(TEASER_KEY, "1");
+        } catch {
+          /* ignore */
+        }
+      }, TEASER_MS + TEASER_EXIT_MS);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
+      window.removeEventListener("scroll", onScroll);
       window.clearTimeout(hideTimer);
       window.clearTimeout(doneTimer);
     };
@@ -55,9 +64,9 @@ export function ChatFab() {
       <Link
         href="/chat"
         aria-label={t.askAi.openChatAria}
-        className="pointer-events-auto inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-accent text-white shadow-[0_12px_28px_-8px_rgba(15,50,63,0.55)] transition-transform duration-200 hover:scale-105 hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--focus)] sm:size-16"
+        className="pointer-events-auto inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-accent-solid text-white shadow-[0_12px_28px_-8px_rgb(4_9_32/0.6)] ring-1 ring-white/20 transition-transform duration-200 hover:scale-105 hover:bg-accent-solid-hover"
       >
-        <MessageCircle className="size-7" strokeWidth={1.75} aria-hidden />
+        <MessageCircle className="size-6" strokeWidth={1.75} aria-hidden />
       </Link>
     </div>
   );

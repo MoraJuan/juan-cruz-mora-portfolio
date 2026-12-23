@@ -6,9 +6,9 @@ export function getSiteUrl() {
 }
 
 export const siteDescriptionEs =
-  "Portfolio de Juan Cruz Mora, Full-Stack AI Engineer en San Juan, Argentina. Productos full-stack, APIs e orquestación de agentes.";
+  "Portfolio de Juan Cruz Mora, Técnico Universitario en Sistemas de Información y desarrollador full stack en San Juan, Argentina.";
 
 export const siteDescriptionEn =
-  "Portfolio of Juan Cruz Mora, Full-Stack AI Engineer based in San Juan, Argentina. Full-stack products, APIs, and agent orchestration.";
+  "Portfolio of Juan Cruz Mora, University Technician in Information Systems and full stack developer based in San Juan, Argentina.";
 
-export const defaultTitle = `${site.name} — Full-Stack AI Engineer`;
+export const defaultTitle = `${site.name} — ${site.role}`;

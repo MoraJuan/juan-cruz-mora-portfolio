@@ -1,3 +1,5 @@
+import type { SkillGroupId } from "@/lib/types";
+
 export type Locale = "es" | "en";
 
 export type ProjectCopy = {
@@ -10,27 +12,28 @@ export type ProjectCopy = {
   imageAlts?: Record<string, string>;
 };
 
+/** Section heading: `em` is the emphasised part that closes the title. */
+export type Heading = {
+  label: string;
+  title: string;
+  em: string;
+  text?: string;
+};
+
 export type Dictionary = {
   skipToContent: string;
   nav: {
     home: string;
-    ask: string;
     about: string;
     projects: string;
+    process: string;
+    stack: string;
     experience: string;
     contact: string;
-    downloadCv: string;
     menuOpen: string;
     menuClose: string;
     primary: string;
     mobile: string;
-  };
-  scroll: {
-    toAbout: string;
-    toProjects: string;
-    toExperience: string;
-    toContact: string;
-    toTop: string;
   };
   cv: {
     download: string;
@@ -47,11 +50,12 @@ export type Dictionary = {
     toDark: string;
   };
   hero: {
-    headline: string;
+    credential: string;
+    title: string;
+    em: string;
     description: string;
     viewProjects: string;
-    downloadCv: string;
-    photoCaption: string;
+    photoAlt: string;
   };
   askAi: {
     title: string;
@@ -78,15 +82,12 @@ export type Dictionary = {
       }
     >;
   };
-  about: {
-    title: string;
-    description: string;
-    paragraphs: string[];
-    facts: { label: string; value: string }[];
+  about: Heading & {
+    lead: string;
+    body: string[];
+    facts: { term: string; items: { name: string; detail: string }[] }[];
   };
-  projects: {
-    title: string;
-    description: string;
+  projects: Heading & {
     openCase: string;
     close: string;
     problem: string;
@@ -106,38 +107,25 @@ export type Dictionary = {
     };
     items: Record<string, ProjectCopy>;
   };
-  experience: {
-    title: string;
-    description: string;
-    skills: string;
-    skillGroups: {
-      backend: string;
-      frontend: string;
-      databases: string;
-      infra: string;
-      tools: string;
-      ai: string;
-    };
-    trajectory: string;
-    roles: {
-      freelance: { role: string; org: string; summary: string };
-      tecnico: { role: string; org: string; summary: string };
-    };
-    educationTitle: string;
-    education: {
-      degree: string;
-      institution: string;
-      period: string;
-      status: string;
-    };
+  process: Heading & {
+    steps: { name: string; text: string }[];
   };
-  contact: {
-    title: string;
-    text: string;
+  stack: Heading & {
+    groups: Record<SkillGroupId, string>;
+  };
+  experience: Heading & {
+    roles: {
+      period: string;
+      role: string;
+      organization: string;
+      text: string;
+      results: string[];
+    }[];
+  };
+  contact: Heading & {
     email: string;
-    location: string;
   };
   footer: {
-    location: string;
+    toTop: string;
   };
 };

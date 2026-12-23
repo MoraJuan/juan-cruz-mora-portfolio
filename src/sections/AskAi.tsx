@@ -32,7 +32,7 @@ function MorAiAvatar({
         width={size}
         height={size}
         className="size-full object-cover"
-        priority={size >= 56}
+        preload={size >= 56}
       />
     </span>
   );
@@ -126,8 +126,7 @@ export function AskAi() {
 
   return (
     <div
-      className="relative z-10 flex h-dvh min-h-dvh w-full flex-col bg-bg-elevated/90"
-      style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
+      className="relative z-10 flex h-dvh min-h-dvh w-full flex-col bg-bg-elevated"
     >
       <header className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-6">
         <div className="min-w-0">
@@ -186,8 +185,8 @@ export function AskAi() {
           {turns.map((turn) => (
             <div key={turn.id} className="space-y-4">
               <div className="flex justify-end">
-                <div className="max-w-[min(100%,40rem)] rounded-3xl rounded-br-lg bg-accent px-4 py-3 text-sm leading-relaxed text-white sm:text-[0.95rem]">
-                  <p className="mb-1 text-[0.7rem] text-white/70">{t.askAi.youLabel}</p>
+                <div className="max-w-[min(100%,40rem)] rounded-3xl rounded-br-lg bg-accent-solid px-4 py-3 text-sm leading-relaxed text-white sm:text-[0.95rem]">
+                  <p className="mb-1 text-[0.7rem] text-white/85">{t.askAi.youLabel}</p>
                   {turn.question}
                 </div>
               </div>
@@ -228,8 +227,8 @@ export function AskAi() {
           {pendingId && pendingQuestion ? (
             <div className="space-y-4">
               <div className="flex justify-end">
-                <div className="max-w-[min(100%,40rem)] rounded-3xl rounded-br-lg bg-accent px-4 py-3 text-sm leading-relaxed text-white sm:text-[0.95rem]">
-                  <p className="mb-1 text-[0.7rem] text-white/70">{t.askAi.youLabel}</p>
+                <div className="max-w-[min(100%,40rem)] rounded-3xl rounded-br-lg bg-accent-solid px-4 py-3 text-sm leading-relaxed text-white sm:text-[0.95rem]">
+                  <p className="mb-1 text-[0.7rem] text-white/85">{t.askAi.youLabel}</p>
                   {pendingQuestion.label}
                 </div>
               </div>

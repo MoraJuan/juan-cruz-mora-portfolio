@@ -1,118 +1,130 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { handleHashLinkClick, scrollToHash } from "@/lib/scroll-to-hash";
+import { useEffect, useState } from "react";
+import { site } from "@/data/site";
+import { handleHashLinkClick } from "@/lib/scroll-to-hash";
 import { CvDownload } from "./CvDownload";
-import GooeyNav from "./GooeyNav";
 import { LanguageToggle } from "./LanguageToggle";
 import { useLocale } from "./LocaleProvider";
-import { useTheme } from "./ThemeProvider";
 import { ThemeToggle } from "./ThemeToggle";
 
 const SECTION_IDS = [
-  "inicio",
   "sobre-mi",
   "proyectos",
+  "como-trabajo",
+  "stack",
   "experiencia",
   "contacto",
 ] as const;
 
 export function Navbar() {
   const { t } = useLocale();
-  const { theme } = useTheme();
   const [open, setOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [overHero, setOverHero] = useState(true);
+  const [active, setActive] = useState("");
 
-  const navItems = useMemo(
-    () => [
-      { label: t.nav.home, href: "#inicio" },
-      { label: t.nav.about, href: "#sobre-mi" },
-      { label: t.nav.projects, href: "#proyectos" },
-      { label: t.nav.experience, href: "#experiencia" },
-      { label: t.nav.contact, href: "#contacto" },
-    ],
-    [t],
-  );
+  const navItems = [
+    { id: "sobre-mi", label: t.nav.about },
+    { id: "proyectos", label: t.nav.projects },
+    { id: "stack", label: t.nav.stack },
+    { id: "experiencia", label: t.nav.experience },
+    { id: "contacto", label: t.nav.contact },
+  ];
 
   useEffect(() => {
     document.documentElement.classList.toggle("nav-open", open);
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
     return () => {
+      window.removeEventListener("keydown", onKeyDown);
       document.documentElement.classList.remove("nav-open");
     };
   }, [open]);
 
   useEffect(() => {
-    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (node): node is HTMLElement => Boolean(node),
-    );
-    if (!sections.length) return;
+    // The bar turns solid once the navy part of the hero has scrolled away.
+    const onScroll = () => setOverHero(window.scrollY < window.innerHeight * 0.2);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
+  useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        const top = visible[0];
-        if (!top?.target.id) return;
-        const index = SECTION_IDS.indexOf(
-          top.target.id as (typeof SECTION_IDS)[number],
-        );
-        if (index >= 0) setActiveIndex(index);
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+          else setActive((id) => (id === entry.target.id ? "" : id));
+        }
       },
-      {
-        rootMargin: "-20% 0px -55% 0px",
-        threshold: [0.1, 0.25, 0.5],
-      },
+      { rootMargin: "-45% 0px -55% 0px" },
     );
-
-    for (const section of sections) observer.observe(section);
+    for (const id of SECTION_IDS) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    }
     return () => observer.disconnect();
   }, []);
 
-  return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-      <div className="container-page relative flex items-start justify-end pt-4 md:pt-5">
-        <div className="pointer-events-auto absolute left-1/2 top-4 hidden max-w-[min(100%,42rem)] -translate-x-1/2 md:top-5 lg:block">
-          <GooeyNav
-            items={navItems}
-            activeIndex={activeIndex}
-            onChange={(index, item) => {
-              setActiveIndex(index);
-              if (item.href) scrollToHash(item.href);
-            }}
-            theme={theme}
-            size="md"
-            frame
-            particleCount={1}
-            spread={28}
-            animationTime={550}
-            timeVariance={220}
-            gooeyness={0.35}
-            wobble={0.45}
-            hoverEffect
-          />
-        </div>
+  const light = overHero && !open;
 
-        <div className="pointer-events-auto flex items-center gap-2">
-          <div className="hidden items-center gap-2 rounded-full border border-border/70 bg-bg/70 px-2 py-1.5 shadow-[0_12px_30px_-18px_rgba(0,0,0,0.55)] backdrop-blur-md lg:flex">
-            <CvDownload className="!rounded-full !py-2" />
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        light
+          ? "text-white"
+          : `text-text ${open ? "bg-bg" : "bg-bg/85 backdrop-blur-lg"}`
+      }`}
+    >
+      <div className="container-page flex h-16 items-center justify-between gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.9fr)] lg:gap-8">
+        <a
+          href="#inicio"
+          onClick={(event) => handleHashLinkClick(event, () => setOpen(false))}
+          className="text-lg font-bold tracking-[-0.03em]"
+        >
+          {site.name}
+        </a>
+
+        <div className="flex items-center justify-between gap-6">
+          <nav
+            className="hidden items-center gap-6 text-sm font-medium lg:flex"
+            aria-label={t.nav.primary}
+          >
+            {navItems.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                aria-current={active === item.id ? "location" : undefined}
+                onClick={(event) => handleHashLinkClick(event)}
+                className="transition-opacity duration-200 hover:opacity-100 aria-[current=location]:underline aria-[current=location]:decoration-2 aria-[current=location]:underline-offset-8"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden items-center gap-3 lg:flex">
             <LanguageToggle />
             <ThemeToggle />
+            <CvDownload />
           </div>
 
           <button
             type="button"
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border/70 bg-bg/80 text-text shadow-[0_12px_30px_-18px_rgba(0,0,0,0.55)] backdrop-blur-md lg:hidden"
+            className="-mr-2 inline-flex size-11 items-center justify-center lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? t.nav.menuClose : t.nav.menuOpen}
             onClick={() => setOpen((value) => !value)}
           >
             {open ? (
-              <X className="size-5" aria-hidden />
+              <X className="size-6" aria-hidden />
             ) : (
-              <Menu className="size-5" aria-hidden />
+              <Menu className="size-6" aria-hidden />
             )}
           </button>
         </div>
@@ -121,36 +133,29 @@ export function Navbar() {
       {open ? (
         <div
           id="mobile-nav"
-          className="pointer-events-auto mx-4 mt-3 max-h-[min(100dvh-5rem,100%)] overflow-y-auto rounded-2xl border border-border/70 bg-bg/95 shadow-[0_22px_44px_-22px_rgba(0,0,0,0.55)] backdrop-blur-md lg:hidden"
+          className="h-[calc(100dvh-4rem)] overflow-y-auto bg-bg lg:hidden"
         >
-          <nav className="flex flex-col gap-1 p-4" aria-label={t.nav.mobile}>
-            {navItems.map((item, index) => (
+          <nav
+            className="container-page flex flex-col py-4"
+            aria-label={t.nav.mobile}
+          >
+            {navItems.map((item) => (
               <a
-                key={item.href}
-                href={item.href}
-                className={`rounded-xl px-3 py-3 text-base transition-colors ${
-                  index === activeIndex
-                    ? "bg-accent-soft text-text"
-                    : "text-text hover:bg-bg-elevated"
-                }`}
+                key={item.id}
+                href={`#${item.id}`}
+                className="border-b border-border py-4 text-2xl tracking-[-0.03em]"
                 onClick={(event) =>
-                  handleHashLinkClick(event, () => {
-                    setActiveIndex(index);
-                    setOpen(false);
-                  })
+                  handleHashLinkClick(event, () => setOpen(false))
                 }
               >
                 {item.label}
               </a>
             ))}
-
-            <div className="mt-3 flex flex-col gap-3 border-t border-border pt-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <LanguageToggle />
-                <ThemeToggle />
-              </div>
-              <CvDownload fullWidth />
+            <div className="flex items-center gap-3 py-6">
+              <LanguageToggle />
+              <ThemeToggle />
             </div>
+            <CvDownload fullWidth />
           </nav>
         </div>
       ) : null}

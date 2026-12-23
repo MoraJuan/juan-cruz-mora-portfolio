@@ -11,16 +11,16 @@ export function LanguageToggle({ className = "" }: LanguageToggleProps) {
 
   return (
     <div
-      className={`inline-flex items-center border border-border font-mono text-xs tracking-wide ${className}`}
+      className={`inline-flex items-center overflow-hidden rounded-lg border border-current/25 text-xs font-medium ${className}`}
       role="group"
       aria-label={t.lang.switchTo}
     >
       <button
         type="button"
-        className={`px-2.5 py-1.5 transition-colors duration-200 ${
+        className={`px-2.5 py-2 transition-colors duration-200 ${
           locale === "es"
-            ? "bg-text text-bg"
-            : "bg-transparent text-muted hover:text-text"
+            ? "bg-current/15"
+            : "opacity-75 hover:opacity-100"
         }`}
         aria-pressed={locale === "es"}
         onClick={() => setLocale("es")}
@@ -29,10 +29,10 @@ export function LanguageToggle({ className = "" }: LanguageToggleProps) {
       </button>
       <button
         type="button"
-        className={`px-2.5 py-1.5 transition-colors duration-200 ${
+        className={`px-2.5 py-2 transition-colors duration-200 ${
           locale === "en"
-            ? "bg-text text-bg"
-            : "bg-transparent text-muted hover:text-text"
+            ? "bg-current/15"
+            : "opacity-75 hover:opacity-100"
         }`}
         aria-pressed={locale === "en"}
         onClick={() => setLocale("en")}

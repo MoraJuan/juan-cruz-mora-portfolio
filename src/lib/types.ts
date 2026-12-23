@@ -1,9 +1,16 @@
+export type SkillGroupId =
+  | "languages"
+  | "backend"
+  | "frontend"
+  | "databases"
+  | "ai"
+  | "agents"
+  | "infra"
+  | "integrations";
+
 export type SkillGroup = {
-  id: string;
-  title: string;
-  items: {
-    name: string;
-  }[];
+  id: SkillGroupId;
+  items: string[];
 };
 
 export type ProjectImage = {
@@ -23,6 +30,8 @@ export type Project = {
   name: string;
   year?: string;
   status: "shipped" | "in-progress" | "draft";
+  /** Screenshot shown framed on the project card. */
+  cover: string;
   stack: string[];
   images: ProjectImage[];
   repoUrl?: string;

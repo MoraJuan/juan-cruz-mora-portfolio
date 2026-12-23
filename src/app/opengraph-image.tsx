@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/data/site";
 
-export const alt = `${site.name} — Full-Stack AI Engineer · San Juan, Argentina`;
+export const alt = `${site.name} — ${site.role} · San Juan, Argentina`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,9 +15,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#F7F7F5",
           backgroundImage:
-            "radial-gradient(ellipse 70% 50% at 80% 0%, rgba(26,74,92,0.08), transparent 55%)",
+            "linear-gradient(168deg, #040920 45%, #13227a 68%, #3355e6 88%, #a4b2fa 108%)",
           padding: "64px 72px",
         }}
       >
@@ -29,8 +28,8 @@ export default function OpenGraphImage() {
             width: 72,
             height: 72,
             borderRadius: 18,
-            background: "#143d4d",
-            color: "#F7F7F5",
+            background: "#ffffff",
+            color: "#0b1030",
             fontSize: 40,
             fontWeight: 600,
           }}
@@ -51,7 +50,7 @@ export default function OpenGraphImage() {
               fontSize: 22,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#4a4a47",
+              color: "#d5dbff",
             }}
           >
             Portfolio
@@ -62,7 +61,7 @@ export default function OpenGraphImage() {
               fontSize: 72,
               lineHeight: 1.05,
               fontWeight: 500,
-              color: "#0e0e0e",
+              color: "#ffffff",
               letterSpacing: "-0.03em",
             }}
           >
@@ -72,7 +71,7 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               fontSize: 34,
-              color: "#143d4d",
+              color: "#ffffff",
             }}
           >
             {site.role}
@@ -82,12 +81,12 @@ export default function OpenGraphImage() {
               display: "flex",
               marginTop: 8,
               fontSize: 24,
-              color: "#4a4a47",
+              color: "#d5dbff",
               maxWidth: 820,
               lineHeight: 1.4,
             }}
           >
-            {`Full-stack products, APIs, and agent orchestration · ${site.location}`}
+            {`Técnico Universitario en Sistemas de Información · ${site.location}`}
           </div>
         </div>
       </div>

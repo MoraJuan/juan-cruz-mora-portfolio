@@ -16,7 +16,7 @@ export function ThemeToggle({ className = "" }: ThemeToggleProps) {
   return (
     <button
       type="button"
-      className={`inline-flex size-9 items-center justify-center rounded-sm border border-border text-muted transition-colors duration-200 hover:border-text/30 hover:text-text ${className}`}
+      className={`inline-flex size-9 items-center justify-center rounded-lg border border-current/25 transition-colors duration-200 hover:bg-current/10 ${className}`}
       aria-label={isDark ? t.theme.toLight : t.theme.toDark}
       aria-pressed={isDark}
       onClick={toggleTheme}

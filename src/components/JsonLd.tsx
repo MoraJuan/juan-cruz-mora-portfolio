@@ -12,7 +12,7 @@ export function JsonLd() {
     jobTitle: site.role,
     url: siteUrl,
     email,
-    image: `${siteUrl}/profile.png`,
+    image: `${siteUrl}/portrait.webp`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "San Juan",
@@ -22,8 +22,8 @@ export function JsonLd() {
     sameAs: [site.links.github, site.links.linkedin],
     knowsAbout: [
       "Full-stack development",
-      "AI engineering",
-      "Agent orchestration",
+      "LLM integration",
+      "Python",
       "APIs",
       "PostgreSQL",
       "FastAPI",
@@ -38,7 +38,7 @@ export function JsonLd() {
     name: `${site.name} — Portfolio`,
     url: siteUrl,
     description:
-      "Portfolio profesional de Juan Cruz Mora, Full-Stack AI Engineer.",
+      "Portfolio profesional de Juan Cruz Mora, desarrollador full stack.",
     inLanguage: ["es", "en"],
     author: {
       "@type": "Person",

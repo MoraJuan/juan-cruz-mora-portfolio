@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
 import { LocaleProvider } from "@/components/LocaleProvider";
-import { SiteBackground } from "@/components/SiteBackground";
 import { SkipLink } from "@/components/SkipLink";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ThemeScript } from "@/components/theme-script";
@@ -15,20 +14,10 @@ import {
 } from "@/lib/site-url";
 import "./globals.css";
 
-const display = Source_Serif_4({
-  variable: "--font-display",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
-});
-
-const sans = Source_Sans_3({
-  variable: "--font-sans",
-  subsets: ["latin"],
-});
-
-const mono = IBM_Plex_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  style: ["normal", "italic"],
 });
 
 const siteUrl = getSiteUrl();
@@ -47,9 +36,9 @@ export const metadata: Metadata = {
   category: "technology",
   keywords: [
     "Juan Cruz Mora",
-    "Full-Stack AI Engineer",
+    "Desarrollador Full Stack",
     "Portfolio",
-    "Agent orchestration",
+    "Técnico Universitario en Sistemas de Información",
     "Full stack",
     "APIs",
     "FastAPI",
@@ -100,8 +89,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f7f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#121314" },
+    { media: "(prefers-color-scheme: light)", color: "#fafbff" },
+    { media: "(prefers-color-scheme: dark)", color: "#060a1c" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -116,7 +105,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${display.variable} ${sans.variable} ${mono.variable} h-full`}
+      className={`${instrument.variable} h-full`}
       suppressHydrationWarning
     >
       <head>
@@ -126,7 +115,6 @@ export default function RootLayout({
       <body className="flex min-h-full max-w-full flex-col overflow-x-clip bg-bg font-sans text-text antialiased">
         <ThemeProvider>
           <LocaleProvider>
-            <SiteBackground />
             <SkipLink />
             {children}
           </LocaleProvider>
