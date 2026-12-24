@@ -38,7 +38,7 @@ export function JsonLd() {
     name: `${site.name} — Portfolio`,
     url: siteUrl,
     description:
-      "Portfolio profesional de Juan Cruz Mora, desarrollador full stack.",
+      "Portfolio profesional de Juan Cruz Mora, técnico en sistemas de información.",
     inLanguage: ["es", "en"],
     author: {
       "@type": "Person",

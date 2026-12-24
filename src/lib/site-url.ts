@@ -6,9 +6,9 @@ export function getSiteUrl() {
 }
 
 export const siteDescriptionEs =
-  "Portfolio de Juan Cruz Mora, Técnico Universitario en Sistemas de Información y desarrollador full stack en San Juan, Argentina.";
+  "Portfolio de Juan Cruz Mora, Técnico Universitario en Sistemas de Información en San Juan, Argentina. Desarrollo, datos, automatización, infraestructura y soporte.";
 
 export const siteDescriptionEn =
-  "Portfolio of Juan Cruz Mora, University Technician in Information Systems and full stack developer based in San Juan, Argentina.";
+  "Portfolio of Juan Cruz Mora, University Technician in Information Systems based in San Juan, Argentina. Development, data, automation, infrastructure and support.";
 
 export const defaultTitle = `${site.name} — ${site.role}`;

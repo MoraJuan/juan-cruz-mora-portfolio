@@ -31,10 +31,10 @@ export const es: Dictionary = {
   },
   hero: {
     credential: "Técnico Universitario en Sistemas de Información",
-    title: "Ingeniería de software,",
+    title: "Tecnología,",
     em: "del análisis a la operación",
     description:
-      "Desarrollador full stack. Diseño, despliego y mantengo sistemas de gestión, tiendas online y asistentes conversacionales con inteligencia artificial.",
+      "Trabajo en desarrollo de software, bases de datos, automatización, inteligencia artificial aplicada, infraestructura y soporte técnico.",
     viewProjects: "Ver proyectos",
     photoAlt: "Retrato de Juan Cruz Mora",
   },
@@ -64,7 +64,7 @@ export const es: Dictionary = {
           "Resumiendo el enfoque profesional",
         ],
         answer:
-          "Soy Juan Cruz Mora, Técnico Universitario en Sistemas de Información (UNSJ) y desarrollador full stack en San Juan, Argentina. Continúo mis estudios en la Licenciatura en Sistemas de Información. Desarrollo sistemas completos: APIs, datos, interfaces y automatizaciones. Uso agentes de IA para acelerar el diseño y la entrega, y reviso cada cambio antes de incorporarlo.",
+          "Soy Juan Cruz Mora, Técnico Universitario en Sistemas de Información (UNSJ) y vivo en San Juan, Argentina. Continúo mis estudios en la Licenciatura en Sistemas de Información. Trabajo en desarrollo de software, bases de datos, automatización, IA aplicada, infraestructura y soporte técnico, y busco puestos en cualquiera de esas áreas. Uso agentes de IA para acelerar el diseño y la entrega, y reviso cada cambio antes de incorporarlo.",
       },
       projects: {
         label: "¿Qué productos construiste y qué problema resolvía cada uno?",
@@ -120,12 +120,12 @@ export const es: Dictionary = {
   },
   about: {
     label: "Sobre mí",
-    title: "Desarrollador full stack",
+    title: "Técnico en sistemas",
     em: "con formación universitaria",
-    lead: "Soy Técnico Universitario en Sistemas de Información por la Universidad Nacional de San Juan. Tengo experiencia en backend, frontend e integración de modelos de lenguaje en aplicaciones web.",
+    lead: "Soy Técnico Universitario en Sistemas de Información por la Universidad Nacional de San Juan. Tengo experiencia en desarrollo, datos, automatización, infraestructura y soporte a usuarios, y puedo ocupar distintos puestos dentro de un área de tecnología.",
     body: [
-      "Desde 2024 desarrollo, despliego y mantengo en producción sistemas de gestión, una tienda online y asistentes conversacionales para clientes de salud y comercio, con Python, TypeScript, Next.js y PostgreSQL.",
-      "Trabajo a diario con agentes de código como Claude Code y Codex. Reviso cada cambio antes de incorporarlo: las decisiones técnicas quedan a mi cargo. Actualmente continúo mis estudios en la Licenciatura en Sistemas de Información.",
+      "Entre 2022 y 2024 di soporte técnico y automaticé tareas administrativas en Conectar Igualdad. Desde 2024 desarrollo, despliego y mantengo software en producción.",
+      "Trabajo a diario con agentes de código. Reviso cada cambio antes de incorporarlo: las decisiones técnicas quedan a mi cargo. Actualmente continúo mis estudios en la Licenciatura en Sistemas de Información.",
     ],
     facts: [
       {
@@ -504,8 +504,8 @@ export const es: Dictionary = {
   contact: {
     label: "Contacto",
     title: "Disponible para",
-    em: "nuevos proyectos",
-    text: "Considero posiciones en equipos de desarrollo, proyectos independientes y consultas técnicas.",
+    em: "puestos y proyectos",
+    text: "Considero puestos en cualquier área de tecnología que pueda cubrir: desarrollo, datos, automatización, infraestructura o soporte. También proyectos independientes y consultas técnicas.",
     email: "Correo electrónico",
   },
   footer: {

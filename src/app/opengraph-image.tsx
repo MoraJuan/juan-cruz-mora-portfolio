@@ -86,7 +86,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.4,
             }}
           >
-            {`Técnico Universitario en Sistemas de Información · ${site.location}`}
+            {`Desarrollo, datos, automatización, infraestructura y soporte · ${site.location}`}
           </div>
         </div>
       </div>

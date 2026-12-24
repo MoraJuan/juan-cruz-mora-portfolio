@@ -31,10 +31,10 @@ export const en: Dictionary = {
   },
   hero: {
     credential: "University Technician in Information Systems",
-    title: "Software engineering,",
+    title: "Technology,",
     em: "from analysis to operation",
     description:
-      "Full stack developer. I design, deploy and maintain management systems, online stores and conversational assistants with artificial intelligence.",
+      "I work in software development, databases, automation, applied artificial intelligence, infrastructure and technical support.",
     viewProjects: "View projects",
     photoAlt: "Portrait of Juan Cruz Mora",
   },
@@ -64,7 +64,7 @@ export const en: Dictionary = {
           "Summarizing the professional focus",
         ],
         answer:
-          "I’m Juan Cruz Mora, a University Technician in Information Systems (UNSJ) and full stack developer based in San Juan, Argentina. I’m continuing my studies in the Bachelor’s in Information Systems. I develop complete systems: APIs, data, interfaces, and automation. I use AI agents to speed up design and delivery, and review every change before it goes in.",
+          "I’m Juan Cruz Mora, a University Technician in Information Systems (UNSJ) based in San Juan, Argentina. I’m continuing my studies in the Bachelor’s in Information Systems. I work in software development, databases, automation, applied AI, infrastructure, and technical support, and I’m looking for roles in any of those areas. I use AI agents to speed up design and delivery, and review every change before it goes in.",
       },
       projects: {
         label: "What products have you built, and what problem did each solve?",
@@ -120,12 +120,12 @@ export const en: Dictionary = {
   },
   about: {
     label: "About",
-    title: "Full stack developer",
+    title: "Information systems technician",
     em: "with a university degree",
-    lead: "I hold a University Technician degree in Information Systems from Universidad Nacional de San Juan. I have experience in backend, frontend and the integration of language models into web applications.",
+    lead: "I hold a University Technician degree in Information Systems from Universidad Nacional de San Juan. I have experience in development, data, automation, infrastructure and user support, and can fill different roles within a technology team.",
     body: [
-      "Since 2024 I have developed, deployed and maintained management systems, an online store and conversational assistants in production for health and commerce clients, with Python, TypeScript, Next.js and PostgreSQL.",
-      "I work daily with coding agents such as Claude Code and Codex. I review every change before it goes in: the technical decisions remain mine. I am currently continuing my studies in the Bachelor's in Information Systems.",
+      "Between 2022 and 2024 I provided technical support and automated administrative tasks at Conectar Igualdad. Since 2024 I have developed, deployed and maintained software in production.",
+      "I work daily with coding agents. I review every change before it goes in: the technical decisions remain mine. I am currently continuing my studies in the Bachelor's in Information Systems.",
     ],
     facts: [
       {
@@ -504,8 +504,8 @@ export const en: Dictionary = {
   contact: {
     label: "Contact",
     title: "Available for",
-    em: "new projects",
-    text: "I consider positions in development teams, independent projects and technical consultations.",
+    em: "roles and projects",
+    text: "I consider roles in any technology area I can cover: development, data, automation, infrastructure or support. Also independent projects and technical consultations.",
     email: "Email",
   },
   footer: {
