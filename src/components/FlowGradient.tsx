@@ -15,6 +15,9 @@ type FlowGradientProps = {
 
 const VARIANT_INDEX = { hero: 0, band: 1, footer: 2 } as const;
 
+/** Seconds until the animation returns exactly to its first frame. */
+const LOOP_SECONDS = 120;
+
 const VERTEX = `
 attribute vec2 p;
 void main() { gl_Position = vec4(p, 0.0, 1.0); }
@@ -34,17 +37,6 @@ float hash(vec2 p) {
   return fract(p.x * p.y);
 }
 
-float noise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(
-    mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
-    mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
-    u.y
-  );
-}
-
 /* 0 = navy, 1 = page background. Hex values mirror globals.css. */
 vec3 ramp(float v) {
   vec3 navy = mix(vec3(0.016, 0.035, 0.125), vec3(0.008, 0.016, 0.055), uDark);
@@ -61,10 +53,13 @@ vec3 ramp(float v) {
 void main() {
   vec2 uv = gl_FragCoord.xy / uRes;
   uv.y = 1.0 - uv.y;
-  float t = uTime * 0.2;
+  /* Everything moves on sines with a whole number of turns per loop, so the
+     shapes stay bounded and look the same after an hour as on load. */
+  float w = uTime * 6.2831853 / ${LOOP_SECONDS}.0;
   float narrow = 1.0 - smoothstep(0.6, 1.2, uRes.x / uRes.y);
-  float wave = noise(vec2(uv.x * 1.7 + t, t * 0.8)) - 0.5;
-  float ripple = noise(vec2(uv.x * 4.5 - t * 1.6, uv.y * 2.0 + t)) - 0.5;
+  float wave = 0.30 * sin(uv.x * 3.4 + w * 6.0 + 0.6)
+    + 0.20 * sin(uv.x * 5.2 - w * 5.0 + 2.1);
+  float ripple = 0.5 * sin(uv.x * 8.0 + uv.y * 2.0 - w * 8.0);
   float v;
 
   if (uVariant == 0) {
@@ -90,11 +85,12 @@ void main() {
 
   /* Slow light moving inside the navy. It tops out at blue, so white text
      on it keeps its contrast. */
-  vec2 q = vec2(uv.x * 2.2, uv.y * 2.6);
-  vec2 warp = vec2(noise(q + t * 0.7), noise(q + 7.3 - t * 0.6));
-  float light = smoothstep(0.42, 0.85, noise(q + warp * 1.8 + vec2(t * 0.9, -t * 0.5)));
+  float bend = 0.9 * sin(uv.y * 2.6 - w * 4.0) + 0.6 * sin(uv.x * 2.2 + w * 3.0);
+  float sheen = 0.5 + 0.5 * sin(uv.x * 4.2 + uv.y * 2.4 - w * 5.0 + bend);
+  float breath = 0.75 + 0.25 * sin(uv.x * 2.0 - uv.y * 3.0 + w * 7.0);
+  float light = sheen * sheen * sheen * breath;
   vec2 toPointer = (uv - uPointer) * vec2(uRes.x / uRes.y, 1.0);
-  light = max(light * 0.85, exp(-dot(toPointer, toPointer) * 9.0) * 0.8);
+  light = max(light * 0.7, exp(-dot(toPointer, toPointer) * 9.0) * 0.8);
   v = mix(v, max(v, 0.36), light);
 
   vec3 c = ramp(clamp(v, 0.0, 1.0));
@@ -184,7 +180,7 @@ export function FlowGradient({ variant, className = "" }: FlowGradientProps) {
       pointer.y += (target.y - pointer.y) * 0.06;
       gl.uniform2f(uPointer, pointer.x, pointer.y);
       gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, still ? 0 : performance.now() / 1000);
+      gl.uniform1f(uTime, still ? 0 : (performance.now() / 1000) % LOOP_SECONDS);
       gl.uniform1f(uDark, darkRef.current ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
@@ -203,17 +199,28 @@ export function FlowGradient({ variant, className = "" }: FlowGradientProps) {
     });
     resize.observe(canvas);
 
-    const visibility = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    const visibility = new IntersectionObserver((entries) => {
+      // Entries can arrive batched; only the latest one is current.
+      visible = entries[entries.length - 1].isIntersecting;
       if (visible && !frame) loop();
     });
     visibility.observe(canvas);
     redrawRef.current = draw;
 
+    // Browsers may drop the context on long visits: show the CSS gradient then.
+    const onContextLost = () => {
+      visible = false;
+      visibility.disconnect();
+      resize.disconnect();
+      canvas.style.opacity = "0";
+    };
+    canvas.addEventListener("webglcontextlost", onContextLost);
+
     return () => {
       visible = false;
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("webglcontextlost", onContextLost);
       resize.disconnect();
       visibility.disconnect();
       redrawRef.current = null;
