@@ -5,7 +5,6 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { FlowGradient } from "@/components/FlowGradient";
 import { useLocale } from "@/components/LocaleProvider";
-import { Reveal } from "@/components/Reveal";
 import { site } from "@/data/site";
 import { handleHashLinkClick } from "@/lib/scroll-to-hash";
 
@@ -24,7 +23,7 @@ export function Hero() {
 
       <div className="container-page relative flex flex-1 flex-col pb-8 pt-24 md:pb-10">
         <div className="my-auto grid items-end gap-8 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.9fr)] lg:gap-8">
-          <Reveal className="w-40 sm:w-48 lg:w-full lg:max-w-[18.5rem]" delay={150}>
+          <div className="w-40 sm:w-48 lg:w-full lg:max-w-[18.5rem]">
             <div className="portrait relative aspect-square overflow-hidden rounded-lg bg-[linear-gradient(170deg,#dfe4ff,#9fb0fb_45%,#3355e6)]">
               <Image
                 src="/portrait.webp"
@@ -35,7 +34,7 @@ export function Hero() {
                 className="object-cover object-bottom"
               />
             </div>
-          </Reveal>
+          </div>
 
           <div className="text-white">
             <p className="line-mask text-base font-medium md:text-lg">
@@ -57,10 +56,7 @@ export function Hero() {
           </div>
         </div>
 
-        <Reveal
-          className="flex flex-col items-start gap-5 lg:ml-[calc((100%-2rem)/3.9+2rem)]"
-          delay={350}
-        >
+        <div className="flex flex-col items-start gap-5 lg:ml-[calc((100%-2rem)/3.9+2rem)]">
           <p className="max-w-[27rem] text-[0.95rem] leading-relaxed text-text">
             {t.hero.description}
           </p>
@@ -72,7 +68,7 @@ export function Hero() {
             {t.hero.viewProjects}
             <ChevronRight className="size-4" aria-hidden />
           </a>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

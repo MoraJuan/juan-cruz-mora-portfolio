@@ -34,7 +34,7 @@ export const es: Dictionary = {
     title: "Tecnología,",
     em: "del análisis a la operación",
     description:
-      "Trabajo en desarrollo de software, bases de datos, automatización, inteligencia artificial aplicada, infraestructura y soporte técnico.",
+      "Trabajo en desarrollo de software, bases de datos, automatización, inteligencia artificial aplicada, infraestructura y soporte.",
     viewProjects: "Ver proyectos",
     photoAlt: "Retrato de Juan Cruz Mora",
   },
@@ -64,7 +64,7 @@ export const es: Dictionary = {
           "Resumiendo el enfoque profesional",
         ],
         answer:
-          "Soy Juan Cruz Mora, Técnico Universitario en Sistemas de Información (UNSJ) y vivo en San Juan, Argentina. Continúo mis estudios en la Licenciatura en Sistemas de Información. Trabajo en desarrollo de software, bases de datos, automatización, IA aplicada, infraestructura y soporte técnico, y busco puestos en cualquiera de esas áreas. Uso agentes de IA para acelerar el diseño y la entrega, y reviso cada cambio antes de incorporarlo.",
+          "Soy Juan Cruz Mora y vivo en San Juan, Argentina. Me recibí de Técnico Universitario en Sistemas de Información en la UNSJ y sigo con la Licenciatura. Trabajo en desarrollo de software, bases de datos, automatización, IA aplicada, infraestructura y soporte, y busco puestos en cualquiera de esas áreas. Uso agentes de IA para acelerar el diseño y la entrega, y reviso cada cambio antes de incorporarlo.",
       },
       projects: {
         label: "¿Qué productos construiste y qué problema resolvía cada uno?",
@@ -74,7 +74,7 @@ export const es: Dictionary = {
           "Armando un resumen por producto",
         ],
         answer:
-          "Chimento: e-commerce infantil (FastAPI + Next.js) con catálogo, stock y pagos. Studio Manager: gestión de un estudio de Pilates con bot de WhatsApp para reservas. Clínica San Juan: turnos médicos online con panel para el staff. Comandante: mesas, cocina, caja y stock para restaurantes (Go + React). MiKiosco: punto de venta que sigue cobrando sin internet. Arraigo: acreditación de proveedores mineros con IA y un motor de reglas auditable. SafeShot: censura datos sensibles en capturas. Ruta Minera SJ: puestos, cursos y minas para quienes buscan empleo en la minería de San Juan. En el portfolio podés abrir cada caso completo.",
+          "Chimento: e-commerce infantil (FastAPI + Next.js) con catálogo, stock y pagos. Studio Manager: gestión de un estudio de Pilates con bot de WhatsApp para reservas. Comandante: mesas, cocina, caja y stock para restaurantes (Go + React). MiKiosco: punto de venta que sigue cobrando sin internet. Arraigo: acreditación de proveedores mineros con IA y un motor de reglas auditable. SafeShot: censura datos sensibles en capturas. Ruta Minera SJ: puestos, cursos y minas para quienes buscan empleo en la minería de San Juan. En el portfolio podés abrir cada caso completo.",
       },
       "ai-work": {
         label: "¿Cómo usás agentes de IA en el día a día?",
@@ -84,7 +84,7 @@ export const es: Dictionary = {
           "Conectando tools con entregables reales",
         ],
         answer:
-          "Trabajo orquestando agentes (Cursor, Claude, Codex): investigar, proponer diseño, implementar, revisar y documentar. No dejo que el modelo “decida solo”: defino contratos, reviso diffs y valido en entorno real. También aplico IA en producto — por ejemplo OCR + reglas + LLM opcional en SafeShot, o bots de atención sincronizados con un panel. Las decisiones técnicas quedan a mi cargo.",
+          "Trabajo orquestando agentes (Cursor, Claude, Codex): investigar, proponer diseño, implementar, revisar y documentar. No dejo que el modelo “decida solo”: defino contratos, reviso diffs y valido en entorno real. También aplico IA en producto — por ejemplo OCR + reglas + LLM opcional en SafeShot, o bots de atención sincronizados con un panel. La decisión final siempre es mía.",
       },
       stack: {
         label: "¿Con qué stack te movés hoy?",
@@ -114,18 +114,18 @@ export const es: Dictionary = {
           "Dejando canales de contacto",
         ],
         answer:
-          "Sí, estoy abierto a roles, proyectos freelance y conversaciones técnicas. Escribime a juancruzmora26@gmail.com o por LinkedIn (linkedin.com/in/juan-cruz-mora). También está el CV para descargar desde el portfolio. Respondo consultas por ambos medios.",
+          "Sí, estoy abierto a roles, proyectos freelance y consultas. Escribime a juancruzmora26@gmail.com o por LinkedIn (linkedin.com/in/juan-cruz-mora). También está el CV para descargar desde el portfolio. Respondo por ambos medios.",
       },
     },
   },
   about: {
     label: "Sobre mí",
-    title: "Técnico en sistemas",
-    em: "con formación universitaria",
-    lead: "Soy Técnico Universitario en Sistemas de Información por la Universidad Nacional de San Juan. Tengo experiencia en desarrollo, datos, automatización, infraestructura y soporte a usuarios, y puedo ocupar distintos puestos dentro de un área de tecnología.",
+    title: "Formación universitaria,",
+    em: "experiencia en producción",
+    lead: "Entre 2022 y 2024 atendí a usuarios y automaticé tareas administrativas en Conectar Igualdad. Desde 2024 desarrollo, despliego y mantengo software en producción.",
     body: [
-      "Entre 2022 y 2024 di soporte técnico y automaticé tareas administrativas en Conectar Igualdad. Desde 2024 desarrollo, despliego y mantengo software en producción.",
-      "Trabajo a diario con agentes de código. Reviso cada cambio antes de incorporarlo: las decisiones técnicas quedan a mi cargo. Actualmente continúo mis estudios en la Licenciatura en Sistemas de Información.",
+      "Conozco los sistemas desde los dos lados, el de quien los construye y el de quien atiende a sus usuarios. Por eso puedo ocupar distintos puestos dentro de un equipo de tecnología.",
+      "Trabajo a diario con agentes de código. Reviso cada cambio antes de incorporarlo y respondo por el resultado.",
     ],
     facts: [
       {
@@ -158,12 +158,12 @@ export const es: Dictionary = {
     label: "Proyectos",
     title: "Proyectos",
     em: "seleccionados",
-    text: "Ocho desarrollos para comercio, salud, gastronomía, minería y protección de datos. Cada caso presenta el problema, la solución y las decisiones técnicas.",
+    text: "Desarrollos para comercio, gastronomía, minería y protección de datos. Cada caso presenta el problema, la solución y las decisiones de diseño.",
     openCase: "Ver caso",
     close: "Cerrar proyecto",
     problem: "Problema",
     built: "Qué se desarrolló",
-    decisions: "Decisiones técnicas",
+    decisions: "Decisiones de diseño",
     stack: "Stack",
     screenshots: "Capturas",
     repository: "Repositorio",
@@ -296,32 +296,6 @@ export const es: Dictionary = {
           verdict: "Veredicto de un proveedor con el detalle de cada regla",
           simulator: "Simulador de cambios normativos de Arraigo",
           review: "Cola de revisión humana de Arraigo",
-        },
-      },
-      clinica: {
-        tagline:
-          "Turnos médicos online para pacientes y panel de gestión para el staff.",
-        problem:
-          "Una clínica necesita que los pacientes reserven por su cuenta, con o sin registro, y que la secretaría administre médicos, horarios y turnos desde un mismo lugar.",
-        built: [
-          "Reserva en pasos por especialidad, médico, fecha y horario disponible.",
-          "Reserva como invitado o con cuenta, y cancelación hasta 2 horas antes.",
-          "Panel para pacientes, médicos, especialidades, horarios y turnos.",
-          "Dashboard con métricas y gestión de usuarios para administradores.",
-        ],
-        decisions: [
-          "Los horarios libres se calculan en el momento, a partir de la agenda y los turnos ya tomados.",
-          "Access token de corta vida y refresh token en cookie httpOnly.",
-          "Permisos por rol resueltos en el servidor.",
-          "Bajas lógicas para conservar el historial.",
-        ],
-        imageCaptions: {
-          turno: "Reserva de turno",
-          medicos: "Gestión de médicos (datos de prueba)",
-        },
-        imageAlts: {
-          turno: "Formulario de reserva de turno de la clínica",
-          medicos: "Listado de médicos en el panel de administración",
         },
       },
       safeshot: {
@@ -493,7 +467,7 @@ export const es: Dictionary = {
         period: "2022 – 2024",
         role: "Técnico en Soporte Tecnológico",
         organization: "Conectar Igualdad, Ministerio de Educación de la Nación",
-        text: "Brindé soporte técnico a usuarios y desarrollé herramientas internas.",
+        text: "Atendí a usuarios y desarrollé herramientas internas.",
         results: [
           "Aplicaciones en Python que automatizan tareas administrativas, usadas por más de 500 personas.",
           "Más de 100 incidencias resueltas.",
@@ -505,7 +479,7 @@ export const es: Dictionary = {
     label: "Contacto",
     title: "Disponible para",
     em: "puestos y proyectos",
-    text: "Considero puestos en cualquier área de tecnología que pueda cubrir: desarrollo, datos, automatización, infraestructura o soporte. También proyectos independientes y consultas técnicas.",
+    text: "Busco sumarme a un equipo de tecnología, en cualquiera de las áreas en las que trabajo. También tomo proyectos independientes y consultas.",
     email: "Correo electrónico",
   },
   footer: {

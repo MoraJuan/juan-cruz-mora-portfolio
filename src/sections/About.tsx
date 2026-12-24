@@ -19,12 +19,13 @@ export function About() {
           </p>
 
           <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-2 md:gap-10">
-            {body.map((paragraph, index) => (
-              <Reveal key={paragraph} delay={index * 120}>
-                <p className="max-w-[30rem] leading-relaxed text-muted">
-                  {paragraph}
-                </p>
-              </Reveal>
+            {body.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="max-w-[30rem] leading-relaxed text-muted"
+              >
+                {paragraph}
+              </p>
             ))}
           </div>
 

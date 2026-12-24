@@ -34,7 +34,7 @@ export const en: Dictionary = {
     title: "Technology,",
     em: "from analysis to operation",
     description:
-      "I work in software development, databases, automation, applied artificial intelligence, infrastructure and technical support.",
+      "I work in software development, databases, automation, applied artificial intelligence, infrastructure and support.",
     viewProjects: "View projects",
     photoAlt: "Portrait of Juan Cruz Mora",
   },
@@ -64,7 +64,7 @@ export const en: Dictionary = {
           "Summarizing the professional focus",
         ],
         answer:
-          "I’m Juan Cruz Mora, a University Technician in Information Systems (UNSJ) based in San Juan, Argentina. I’m continuing my studies in the Bachelor’s in Information Systems. I work in software development, databases, automation, applied AI, infrastructure, and technical support, and I’m looking for roles in any of those areas. I use AI agents to speed up design and delivery, and review every change before it goes in.",
+          "I’m Juan Cruz Mora, based in San Juan, Argentina. I graduated from UNSJ as a University Technician in Information Systems and am continuing with the Bachelor’s. I work in software development, databases, automation, applied AI, infrastructure, and support, and I’m looking for roles in any of those areas. I use AI agents to speed up design and delivery, and review every change before it goes in.",
       },
       projects: {
         label: "What products have you built, and what problem did each solve?",
@@ -74,7 +74,7 @@ export const en: Dictionary = {
           "Summarizing each product",
         ],
         answer:
-          "Chimento: children’s e-commerce (FastAPI + Next.js) with catalog, stock and payments. Studio Manager: Pilates studio management with a WhatsApp booking bot. Clínica San Juan: online medical appointments with a staff panel. Comandante: tables, kitchen, cashier and stock for restaurants (Go + React). MiKiosco: a point of sale that keeps selling offline. Arraigo: mining supplier accreditation with AI and an auditable rules engine. SafeShot: redacts sensitive data in screenshots. Ruta Minera SJ: positions, courses and mines for people seeking mining work in San Juan. Open each full case in the portfolio.",
+          "Chimento: children’s e-commerce (FastAPI + Next.js) with catalog, stock and payments. Studio Manager: Pilates studio management with a WhatsApp booking bot. Comandante: tables, kitchen, cashier and stock for restaurants (Go + React). MiKiosco: a point of sale that keeps selling offline. Arraigo: mining supplier accreditation with AI and an auditable rules engine. SafeShot: redacts sensitive data in screenshots. Ruta Minera SJ: positions, courses and mines for people seeking mining work in San Juan. Open each full case in the portfolio.",
       },
       "ai-work": {
         label: "How do you use AI agents day to day?",
@@ -84,7 +84,7 @@ export const en: Dictionary = {
           "Connecting tools to real deliverables",
         ],
         answer:
-          "I orchestrate agents (Cursor, Claude, Codex) to research, propose design, implement, review, and document. Models don’t decide alone: I define contracts, review diffs, and validate in a real environment. I also ship AI in product — OCR + rules + optional LLM in SafeShot, or attention bots synced with an admin panel. The technical decisions remain mine.",
+          "I orchestrate agents (Cursor, Claude, Codex) to research, propose design, implement, review, and document. Models don’t decide alone: I define contracts, review diffs, and validate in a real environment. I also ship AI in product — OCR + rules + optional LLM in SafeShot, or attention bots synced with an admin panel. The final decision is always mine.",
       },
       stack: {
         label: "What stack do you work with today?",
@@ -114,18 +114,18 @@ export const en: Dictionary = {
           "Sharing contact channels",
         ],
         answer:
-          "Yes — open to roles, freelance projects, and technical conversations. Email juancruzmora26@gmail.com or reach me on LinkedIn (linkedin.com/in/juan-cruz-mora). You can also download the CV from the portfolio. I answer enquiries through both.",
+          "Yes — open to roles, freelance projects, and consulting. Email juancruzmora26@gmail.com or reach me on LinkedIn (linkedin.com/in/juan-cruz-mora). You can also download the CV from the portfolio. I reply on both.",
       },
     },
   },
   about: {
     label: "About",
-    title: "Information systems technician",
-    em: "with a university degree",
-    lead: "I hold a University Technician degree in Information Systems from Universidad Nacional de San Juan. I have experience in development, data, automation, infrastructure and user support, and can fill different roles within a technology team.",
+    title: "University training,",
+    em: "production experience",
+    lead: "Between 2022 and 2024 I supported users and automated administrative tasks at Conectar Igualdad. Since 2024 I have developed, deployed and maintained software in production.",
     body: [
-      "Between 2022 and 2024 I provided technical support and automated administrative tasks at Conectar Igualdad. Since 2024 I have developed, deployed and maintained software in production.",
-      "I work daily with coding agents. I review every change before it goes in: the technical decisions remain mine. I am currently continuing my studies in the Bachelor's in Information Systems.",
+      "I know systems from both sides: building them and helping the people who use them. That lets me fill different roles within a technology team.",
+      "I work daily with coding agents. I review every change before it goes in and answer for the result.",
     ],
     facts: [
       {
@@ -158,12 +158,12 @@ export const en: Dictionary = {
     label: "Projects",
     title: "Selected",
     em: "projects",
-    text: "Eight systems for commerce, health, restaurants, mining and data protection. Each case presents the problem, the solution and the technical decisions.",
+    text: "Systems for commerce, restaurants, mining and data protection. Each case presents the problem, the solution and the design decisions.",
     openCase: "View case",
     close: "Close project",
     problem: "Problem",
     built: "What was built",
-    decisions: "Technical decisions",
+    decisions: "Design decisions",
     stack: "Stack",
     screenshots: "Screenshots",
     repository: "Repository",
@@ -296,32 +296,6 @@ export const en: Dictionary = {
           verdict: "Supplier verdict with the detail of each rule",
           simulator: "Arraigo regulation change simulator",
           review: "Arraigo human review queue",
-        },
-      },
-      clinica: {
-        tagline:
-          "Online medical appointments for patients and a management panel for staff.",
-        problem:
-          "A clinic needs patients to book on their own, with or without an account, and the front desk to manage doctors, schedules and appointments in one place.",
-        built: [
-          "Step-by-step booking by specialty, doctor, date and available time.",
-          "Booking as a guest or with an account, and cancellation up to 2 hours before.",
-          "Panel for patients, doctors, specialties, schedules and appointments.",
-          "Dashboard with metrics and user management for administrators.",
-        ],
-        decisions: [
-          "Free slots are computed on demand from the schedule and existing appointments.",
-          "Short-lived access token and refresh token in an httpOnly cookie.",
-          "Role permissions enforced on the server.",
-          "Soft deletes to preserve history.",
-        ],
-        imageCaptions: {
-          turno: "Appointment booking",
-          medicos: "Doctor management (sample data)",
-        },
-        imageAlts: {
-          turno: "Clinic appointment booking form",
-          medicos: "Doctor list in the admin panel",
         },
       },
       safeshot: {
@@ -493,7 +467,7 @@ export const en: Dictionary = {
         period: "2022 – 2024",
         role: "IT Support Technician",
         organization: "Conectar Igualdad, Argentine Ministry of Education",
-        text: "I provided technical support to users and developed internal tools.",
+        text: "I supported users and developed internal tools.",
         results: [
           "Python applications that automate administrative tasks, used by more than 500 people.",
           "More than 100 incidents resolved.",
@@ -505,7 +479,7 @@ export const en: Dictionary = {
     label: "Contact",
     title: "Available for",
     em: "roles and projects",
-    text: "I consider roles in any technology area I can cover: development, data, automation, infrastructure or support. Also independent projects and technical consultations.",
+    text: "I'm looking to join a technology team in any of the areas I work in. I also take on independent projects and consulting.",
     email: "Email",
   },
   footer: {

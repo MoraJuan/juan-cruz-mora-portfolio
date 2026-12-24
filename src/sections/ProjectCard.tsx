@@ -1,51 +1,32 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import { useLocale } from "@/components/LocaleProvider";
-import { Reveal } from "@/components/Reveal";
 import type { Project } from "@/lib/types";
-
-const COVERS = ["cover-0", "cover-1", "cover-2", "cover-3"];
+import { ProjectCover } from "./ProjectCover";
 
 type ProjectCardProps = {
   project: Project;
-  index: number;
-  onOpen: (project: Project) => void;
+  onOpen: (project: Project, card: HTMLElement) => void;
 };
 
-export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
+export function ProjectCard({ project, onOpen }: ProjectCardProps) {
   const { t } = useLocale();
   const copy = t.projects.items[project.id];
   if (!copy) return null;
 
   return (
-    <Reveal as="article" className="h-full" delay={(index % 2) * 90}>
+    <article className="h-full">
       <button
         type="button"
-        onClick={() => onOpen(project)}
+        onClick={(event) => onOpen(project, event.currentTarget)}
         className="group flex h-full w-full flex-col text-left"
       >
-        <div
-          className={`cover ${COVERS[index % COVERS.length]} relative aspect-[16/11] w-full overflow-hidden rounded-lg`}
-        >
-          <div className="cover-shot absolute inset-x-[8%] top-[13%] overflow-hidden rounded-t-lg bg-white shadow-[0_24px_60px_-12px_rgb(4_9_32/0.55)] ring-1 ring-navy/10 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3">
-            <div className="flex h-6 items-center gap-1.5 bg-[#eef1fb] px-3">
-              <span className="size-1.5 rounded-full bg-[#b9c1de]" />
-              <span className="size-1.5 rounded-full bg-[#b9c1de]" />
-              <span className="size-1.5 rounded-full bg-[#b9c1de]" />
-            </div>
-            <div className="relative aspect-[16/10]">
-              <Image
-                src={project.cover}
-                alt=""
-                fill
-                sizes="(min-width: 768px) 560px, 90vw"
-                className="object-cover object-top"
-              />
-            </div>
-          </div>
-        </div>
+        <ProjectCover
+          project={project}
+          className="aspect-[16/11] rounded-lg"
+          shotClassName="inset-x-[8%] top-[13%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-3"
+        />
 
         <div className="flex flex-1 flex-col pt-5">
           <div className="flex items-baseline justify-between gap-4">
@@ -71,6 +52,6 @@ export function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
           </div>
         </div>
       </button>
-    </Reveal>
+    </article>
   );
 }

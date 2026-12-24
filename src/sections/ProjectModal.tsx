@@ -2,11 +2,12 @@
 
 import { ArrowUpRight, X } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { ExternalLink } from "@/components/ExternalLink";
 import { useLocale } from "@/components/LocaleProvider";
 import type { Project } from "@/lib/types";
+import { ProjectCover } from "./ProjectCover";
 
 type ProjectModalProps = {
   project: Project;
@@ -19,18 +20,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted || !copy) return undefined;
+    if (!copy) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
+    closeRef.current?.focus({ preventScroll: true });
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -60,9 +56,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [mounted, copy, onClose]);
+  }, [copy, onClose]);
 
-  if (!copy || !mounted) return null;
+  if (!copy) return null;
 
   return createPortal(
     <div className="fixed inset-0 z-[80] flex items-end justify-center p-0 sm:items-center sm:p-6">
@@ -78,9 +74,16 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-[1] flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden border border-border bg-bg-elevated text-text shadow-[0_24px_80px_-24px_rgba(0,0,0,0.45)] sm:max-h-[88dvh] sm:rounded-xl"
+        className="case-panel relative z-[1] max-h-[92dvh] w-full max-w-4xl overflow-y-auto overscroll-contain border border-border bg-bg-elevated text-text shadow-[0_24px_80px_-24px_rgba(0,0,0,0.45)] sm:max-h-[88dvh] sm:rounded-xl"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4 md:px-6">
+        <ProjectCover
+          project={project}
+          className="case-cover h-[clamp(10rem,32dvh,18rem)]"
+          shotClassName="inset-x-[8%] top-[13%] sm:inset-x-[20%]"
+          still
+        />
+
+        <div className="sticky top-0 z-[2] flex items-start justify-between gap-4 border-b border-border bg-bg-elevated px-5 py-4 md:px-6">
           <div className="min-w-0">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               {project.year ? (
@@ -114,7 +117,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </button>
         </div>
 
-        <div className="min-h-0 flex-1 space-y-8 overflow-y-auto overscroll-contain px-5 py-6 md:px-6">
+        <div className="space-y-8 px-5 py-6 md:px-6">
           <div className="flex flex-wrap gap-x-4 gap-y-2">
             {project.repoUrl ? (
               <ExternalLink href={project.repoUrl}>

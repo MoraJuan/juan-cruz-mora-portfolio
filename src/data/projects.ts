@@ -82,26 +82,6 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "clinica",
-    name: "Clínica San Juan",
-    year: "2026",
-    status: "shipped",
-    cover: "/projects/clinica/turno.webp",
-    stack: [
-      "FastAPI",
-      "Python",
-      "PostgreSQL",
-      "React",
-      "TypeScript",
-      "Docker",
-    ],
-    images: [
-      { src: "/projects/clinica/turno.webp", key: "turno" },
-      { src: "/projects/clinica/medicos.webp", key: "medicos" },
-    ],
-    repoUrl: "https://github.com/MoraJuan/Clinica-San-Juan",
-  },
-  {
     id: "arraigo",
     name: "Arraigo",
     year: "2026",

@@ -1,19 +1,17 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
-import { useCallback, useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
 import { Section } from "@/components/Section";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
-import type { Project } from "@/lib/types";
+import { useCaseTransition } from "@/lib/use-case-transition";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectModal } from "./ProjectModal";
 
 export function Projects() {
   const { t } = useLocale();
-  const [active, setActive] = useState<Project | null>(null);
-  const close = useCallback(() => setActive(null), []);
+  const { active, open, close } = useCaseTransition();
 
   return (
     <Section
@@ -32,12 +30,11 @@ export function Projects() {
       }
     >
       <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2 md:gap-y-20">
-        {projects.map((project, index) => (
+        {projects.map((project) => (
           <ProjectCard
             key={project.id}
             project={project}
-            index={index}
-            onOpen={setActive}
+            onOpen={open}
           />
         ))}
       </div>

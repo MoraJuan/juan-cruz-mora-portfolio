@@ -6,13 +6,13 @@ type RevealProps = {
   children: ReactNode;
   className?: string;
   as?: "div" | "section" | "article" | "aside" | "li";
-  /** Stagger delay in ms once the block enters view. */
+  /** Stagger delay in ms for the rule drawn by the block. */
   delay?: number;
 };
 
 /**
- * Scroll-triggered soft reveal — same motion language as ChatFab / ThoughtLine:
- * fade + slight rise + blur settle, cubic-bezier(0.22, 1, 0.36, 1).
+ * Marks its block as visible the first time it enters the viewport. It adds no
+ * motion of its own: headings, rules and timeline markers react to the class.
  */
 export function Reveal({
   children,

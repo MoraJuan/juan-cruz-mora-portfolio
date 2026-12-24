@@ -277,28 +277,6 @@ svg {
   }
 }
 
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, 1.5rem, 0);
-  transition:
-    opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Without JavaScript nothing would ever become visible. */
-@media (scripting: none) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* Section headings: the same rise, word by word, once the block is revealed. */
 .rise-word {
   display: inline-block;
@@ -418,12 +396,12 @@ svg {
       animation-range: entry 60% exit 0%;
     }
 
-    .cover {
+    .cover:not(.cover--still) {
       view-timeline-name: --cover;
     }
 
     /* `translate` composes with the hover transform. */
-    .cover-shot {
+    .cover:not(.cover--still) .cover-shot {
       animation: cover-drift linear both;
       animation-timeline: --cover;
     }
@@ -499,9 +477,571 @@ svg {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
   }
+}
 
-  .reveal {
-    opacity: 1;
-    transform: none;
+/* Project covers that act out what the product does. Everything is measured
+   against the screenshot, and every scene ends on its finished capture. */
+.scene {
+  container-type: inline-size;
+}
+
+.scene-camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+.scene span {
+  position: absolute;
+}
+
+.safeshot-capture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 225.8%;
+  aspect-ratio: 1400 / 620;
+}
+
+.safeshot-bar {
+  background: #000;
+  transform-origin: left;
+}
+
+.safeshot-bar--card {
+  left: 33.2%;
+  top: 33.3%;
+  width: 28.6%;
+  height: 4.4%;
+}
+
+.safeshot-bar--key {
+  left: 30.5%;
+  top: 55%;
+  width: 58.9%;
+  height: 5.4%;
+}
+
+.safeshot-scan {
+  inset: 0 0 auto;
+  height: 100%;
+  border-bottom: 2px solid var(--accent-solid);
+  background: linear-gradient(to top, rgb(51 85 230 / 0.16), transparent 30%);
+  transform: translateY(-101%);
+}
+
+.comandante-free {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 0.75cqw;
+  border: 0.08cqw solid #b0d6bf;
+  border-radius: 0.6cqw;
+  background: #eaf7ee;
+  color: #3f4a5a;
+  font-size: 0.95cqw;
+  line-height: 1.6;
+  clip-path: inset(0 0 100% 0);
+}
+
+.comandante-free b {
+  color: #0b1030;
+  font-size: 1.15cqw;
+  font-weight: 700;
+}
+
+.comandante-free--cut {
+  border-bottom: 0;
+  border-radius: 0.6cqw 0.6cqw 0 0;
+}
+
+.mikiosco-online {
+  position: absolute;
+  inset: 0;
+  /* Only the lower part of the sidebar, where the connection status is. */
+  clip-path: inset(70% 86.7% 0 0);
+  opacity: 0;
+}
+
+.mikiosco-row {
+  background: #fff;
+  clip-path: inset(0 0 0 100%);
+}
+
+.scene-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.2cqw;
+  opacity: 0;
+  translate: var(--to);
+  transform-origin: 0 0;
+}
+
+.scene-ring {
+  border: 0.3cqw solid var(--accent-solid);
+  border-radius: 0.9cqw;
+  opacity: 0;
+}
+
+.arraigo-ring {
+  border-color: #dc2626;
+  border-radius: 2cqw;
+}
+
+.ruta-home {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.chimento-item {
+  position: absolute;
+  inset: 0;
+  /* Only the photo of the dress, scaled around its own center. */
+  clip-path: inset(34.8% 2.1% 34.4% 82.5% round 0.7cqw);
+  transform-origin: 90.2% 50.2%;
+  opacity: 0;
+}
+
+.chimento-badge {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #5c4935;
+  font-size: 1.05cqw;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pilates-empty {
+  background: #fff;
+  opacity: 0;
+}
+
+.pilates-new {
+  background: rgb(32 201 151 / 0.28);
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+
+.pilates-chat {
+  position: absolute;
+  top: 14%;
+  left: 17%;
+  display: flex;
+  flex-direction: column;
+  gap: 2cqw;
+  width: 66%;
+  padding-bottom: 3cqw;
+  overflow: hidden;
+  border-radius: 2.4cqw;
+  background: #efe7dd;
+  box-shadow: 0 2cqw 6cqw rgb(4 9 32 / 0.35);
+  color: #0b1030;
+  font-size: 3.1cqw;
+  line-height: 1.35;
+  opacity: 0;
+}
+
+.pilates-chat-title {
+  padding: 1.6cqw 3cqw;
+  background: #17806c;
+  color: #fff;
+  font-weight: 600;
+}
+
+.pilates-message {
+  align-self: flex-start;
+  max-width: 80%;
+  margin-inline: 3cqw;
+  padding: 1.4cqw 2.2cqw;
+  border-radius: 1.8cqw;
+  background: #fff;
+}
+
+.pilates-message--student {
+  align-self: flex-end;
+  background: #d9fdd3;
+}
+
+.arraigo-pending {
+  background: #fff;
+  opacity: 0;
+}
+
+.arraigo-pending--check {
+  border: 0.12cqw solid #cfcabd;
+  border-radius: 50%;
+}
+
+.arraigo-bar {
+  background: #ebe9e0;
+  clip-path: inset(0 0 0 100%);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .scene:not(.scene--still) {
+    .safeshot-scan,
+    .safeshot-bar,
+    .scene-camera,
+    .comandante-free,
+    .mikiosco-online,
+    .mikiosco-row,
+    .scene-cursor,
+    .scene-ring,
+    .ruta-home,
+    .chimento-item,
+    .chimento-badge,
+    .pilates-chat,
+    .pilates-message,
+    .pilates-empty,
+    .pilates-new,
+    .arraigo-pending,
+    .arraigo-bar {
+      /* Longhands: the CSS minifier turns a nameless shorthand into none. */
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+      animation-fill-mode: both;
+      animation-play-state: paused;
+    }
+
+    .safeshot-scan {
+      animation-name: safeshot-scan;
+      animation-duration: 2200ms;
+      animation-delay: 500ms;
+      animation-timing-function: linear;
+    }
+
+    .safeshot-bar {
+      animation-name: safeshot-redact;
+      animation-duration: 420ms;
+      animation-delay: 1330ms;
+    }
+
+    .safeshot-bar--key {
+      animation-duration: 620ms;
+      animation-delay: 1820ms;
+    }
+
+    .comandante-camera {
+      animation-name: comandante-camera;
+      animation-duration: 1100ms;
+      animation-delay: 3300ms;
+    }
+
+    .comandante-free {
+      animation-name: comandante-seat;
+      animation-duration: 450ms;
+      animation-delay: calc(600ms + var(--step) * 600ms);
+    }
+
+    .mikiosco-camera {
+      animation-name: mikiosco-camera;
+      animation-duration: 5400ms;
+      /* Each move eases on its own, inside the keyframes. */
+      animation-timing-function: linear;
+    }
+
+    .mikiosco-online {
+      animation-name: mikiosco-drop;
+      animation-duration: 200ms;
+      animation-delay: 900ms;
+    }
+
+    .mikiosco-row {
+      animation-name: scene-uncover;
+      animation-duration: 350ms;
+      animation-delay: calc(2900ms + var(--step) * 450ms);
+    }
+
+    .scene-cursor {
+      animation-name: scene-click;
+      animation-duration: 1600ms;
+      animation-delay: 500ms;
+    }
+
+    .scene-ring {
+      animation-name: scene-ring;
+      animation-duration: 1700ms;
+    }
+
+    .ruta-camera {
+      animation-name: ruta-camera;
+      animation-duration: 5800ms;
+      animation-timing-function: linear;
+    }
+
+    .ruta-home {
+      animation-name: scene-leave;
+      animation-duration: 250ms;
+      animation-delay: 1700ms;
+    }
+
+    .ruta-ring {
+      animation-delay: 3300ms;
+    }
+
+    .chimento-camera {
+      animation-name: chimento-camera;
+      animation-duration: 5000ms;
+      animation-timing-function: linear;
+    }
+
+    .chimento-item {
+      animation-name: chimento-fly;
+      animation-duration: 900ms;
+      animation-delay: 1700ms;
+    }
+
+    .chimento-badge {
+      animation-name: scene-pop;
+      animation-duration: 350ms;
+      animation-delay: 2550ms;
+    }
+
+    .pilates-camera {
+      animation-name: pilates-camera;
+      animation-duration: 1100ms;
+      animation-delay: 5700ms;
+    }
+
+    .pilates-chat {
+      animation-name: scene-leave;
+      animation-duration: 350ms;
+      animation-delay: 3500ms;
+    }
+
+    .pilates-message {
+      animation-name: scene-pop;
+      animation-duration: 350ms;
+      animation-delay: calc(500ms + var(--step) * 1300ms);
+    }
+
+    .pilates-empty {
+      animation-name: scene-leave;
+      animation-duration: 350ms;
+      animation-delay: 4100ms;
+    }
+
+    .pilates-new {
+      animation-name: scene-ring;
+      animation-duration: 1900ms;
+      animation-delay: 4100ms;
+    }
+
+    .arraigo-camera {
+      animation-name: arraigo-camera;
+      animation-duration: 1100ms;
+      animation-delay: 5300ms;
+    }
+
+    .arraigo-pending {
+      animation-name: scene-leave;
+      animation-duration: 200ms;
+      animation-delay: calc(700ms + var(--step) * 480ms);
+    }
+
+    .arraigo-bar {
+      animation-name: scene-uncover;
+      animation-duration: 450ms;
+      animation-delay: calc(500ms + var(--step) * 480ms);
+    }
+
+    .arraigo-ring {
+      animation-delay: 3600ms;
+    }
   }
+}
+
+@keyframes safeshot-scan {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(1%);
+  }
+}
+
+@keyframes safeshot-redact {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes comandante-camera {
+  from {
+    transform: scale(2) translate(-27.5%, -50%);
+  }
+  to {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+@keyframes comandante-seat {
+  from {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes mikiosco-camera {
+  0%,
+  33% {
+    transform: scale(3.33) translate(0, -69.9%);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  50%,
+  80% {
+    transform: scale(1.86) translate(-14%, -30%);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+@keyframes mikiosco-drop {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes scene-uncover {
+  from {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes scene-click {
+  0% {
+    opacity: 0;
+    translate: var(--from);
+  }
+  15% {
+    opacity: 1;
+  }
+  60% {
+    translate: var(--to);
+    transform: scale(1);
+  }
+  72% {
+    transform: scale(0.75);
+  }
+  84% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scene-ring {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+}
+
+@keyframes scene-leave {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes scene-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes ruta-camera {
+  0%,
+  35% {
+    transform: scale(2) translate(-10%, -15%);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  55%,
+  82% {
+    transform: scale(2.4) translate(-54.7%, -43.5%);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+@keyframes chimento-camera {
+  0%,
+  34% {
+    transform: scale(2) translate(-50%, -34%);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  52%,
+  78% {
+    transform: scale(2) translate(-50%, 0);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+@keyframes chimento-fly {
+  0% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0.92cqw, -28.9cqw) scale(0.08);
+  }
+}
+
+@keyframes pilates-camera {
+  from {
+    transform: scale(2) translate(-25%, -50%);
+  }
+  to {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+@keyframes arraigo-camera {
+  from {
+    transform: scale(2) translate(-14%, -22%);
+  }
+  to {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+/* A project card grows into its case; see use-case-transition.ts. */
+.case-panel {
+  view-transition-name: case-panel;
+}
+
+.case-cover {
+  view-transition-name: case-cover;
+}
+
+::view-transition-group(case-panel),
+::view-transition-group(case-cover) {
+  overflow: clip;
+  border-radius: 0.5rem;
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(case-panel),
+::view-transition-new(case-panel),
+::view-transition-old(case-cover),
+::view-transition-new(case-cover) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  animation-duration: 260ms;
 }
