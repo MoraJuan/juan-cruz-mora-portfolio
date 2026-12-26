@@ -122,7 +122,7 @@ export const en: Dictionary = {
     label: "About",
     title: "University training,",
     em: "production experience",
-    lead: "Between 2022 and 2024 I supported users and automated administrative tasks at Conectar Igualdad. Since 2024 I have developed, deployed and maintained software in production.",
+    lead: "Since 2024 I have developed, deployed and maintained software in production. Before that, I provided IT support and built internal tools for a national education program in Argentina.",
     body: [
       "I know systems from both sides: building them and helping the people who use them. That lets me fill different roles within a technology team.",
       "I work daily with coding agents. I review every change before it goes in and answer for the result.",
@@ -466,7 +466,7 @@ export const en: Dictionary = {
       {
         period: "2022 – 2024",
         role: "IT Support Technician",
-        organization: "Conectar Igualdad, Argentine Ministry of Education",
+        organization: "Conectar Igualdad, national education program (Argentina)",
         text: "I supported users and developed internal tools.",
         results: [
           "Python applications that automate administrative tasks, used by more than 500 people.",

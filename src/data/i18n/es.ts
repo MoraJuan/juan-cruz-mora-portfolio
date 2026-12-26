@@ -122,7 +122,7 @@ export const es: Dictionary = {
     label: "Sobre mí",
     title: "Formación universitaria,",
     em: "experiencia en producción",
-    lead: "Entre 2022 y 2024 atendí a usuarios y automaticé tareas administrativas en Conectar Igualdad. Desde 2024 desarrollo, despliego y mantengo software en producción.",
+    lead: "Desde 2024 desarrollo, despliego y mantengo software en producción. Antes di soporte técnico y creé herramientas internas en un programa educativo nacional.",
     body: [
       "Conozco los sistemas desde los dos lados, el de quien los construye y el de quien atiende a sus usuarios. Por eso puedo ocupar distintos puestos dentro de un equipo de tecnología.",
       "Trabajo a diario con agentes de código. Reviso cada cambio antes de incorporarlo y respondo por el resultado.",
@@ -466,7 +466,7 @@ export const es: Dictionary = {
       {
         period: "2022 – 2024",
         role: "Técnico en Soporte Tecnológico",
-        organization: "Conectar Igualdad, Ministerio de Educación de la Nación",
+        organization: "Conectar Igualdad, programa educativo nacional",
         text: "Atendí a usuarios y desarrollé herramientas internas.",
         results: [
           "Aplicaciones en Python que automatizan tareas administrativas, usadas por más de 500 personas.",
